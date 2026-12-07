@@ -953,8 +953,8 @@ function renderProductTab(p){
     data:{
       datasets:[
         {label:'Productwaardering',data:valoPts,borderColor:col,backgroundColor:col,tension:.25,pointRadius:valoPts.map((_,i)=>i===valoPts.length-1?4:0),pointHoverRadius:5,borderWidth:2.5},
-        {label:'Onderliggende index (herbasis 100 = uitgifte)',data:indicePts,borderColor:cssv('--muted'),backgroundColor:cssv('--muted'),borderDash:[4,3],tension:.25,pointRadius:indicePts.map((_,i)=>i===indicePts.length-1?4:0),pointHoverRadius:5,borderWidth:1.5},
-        {label:'EURO STOXX 50 (referentie, herbasis 100 = uitgifte)',data:stoxxPts,borderColor:cssv('--bench'),backgroundColor:cssv('--bench'),borderDash:[6,3],tension:.25,pointRadius:0,pointHoverRadius:4,borderWidth:1.5},
+        {label:'Onderliggende index (herbasis 100 = uitgifte)',data:indicePts,borderColor:cssv('--bench'),backgroundColor:cssv('--bench'),tension:.25,pointRadius:indicePts.map((_,i)=>i===indicePts.length-1?4:0),pointHoverRadius:5,borderWidth:1.5},
+        {label:'EURO STOXX 50 (referentie, herbasis 100 = uitgifte)',data:stoxxPts,borderColor:cssv('--muted'),backgroundColor:cssv('--muted'),borderDash:[4,3],tension:.25,pointRadius:0,pointHoverRadius:4,borderWidth:1.5},
         {label:'Kapitaalbarrière ('+p.barriereCapital+'%)',data:barCapPts,borderColor:cssv('--barrier'),borderDash:[2,2],pointRadius:0,borderWidth:1.3},
         {label:'Couponbarrière ('+p.barriereCoupon+'%)',data:barCoupPts,borderColor:cssv('--coupon'),borderDash:[8,3],pointRadius:0,borderWidth:1.3},
         {label:'Potentiële eindwaarde ('+p.valeurPot.toFixed(0)+'%)',data:potPts,showLine:false,pointRadius:5,pointBackgroundColor:cssv('--pos'),pointBorderColor:'#fff',pointBorderWidth:1.5},
@@ -991,8 +991,8 @@ function renderProductTab(p){
   const legendEl = document.getElementById('legendProd_'+p.id);
   if(legendEl) legendEl.innerHTML = `<div class="line-legend">
     <div class="item"><span class="ln solid" style="--c:${col}"></span><span>Productwaardering</span></div>
-    <div class="item"><span class="ln" style="--c:${cssv('--muted')}"></span><span>Onderliggende index (herbasis 100 = uitgifte)</span></div>
-    <div class="item"><span class="ln dashlong" style="--c:${cssv('--bench')}"></span><span>EURO STOXX 50 — marktreferentie (koersindex, herbasis 100 = uitgifte)</span></div>
+    <div class="item"><span class="ln solid" style="--c:${cssv('--bench')}"></span><span>Onderliggende index (herbasis 100 = uitgifte)</span></div>
+    <div class="item"><span class="ln" style="--c:${cssv('--muted')}"></span><span>EURO STOXX 50 — marktreferentie (koersindex, herbasis 100 = uitgifte)</span></div>
     <div class="item"><span class="ln dotted" style="--c:${cssv('--barrier')}"></span><span>Kapitaalbarrière (${p.barriereCapital}%)</span></div>
     <div class="item"><span class="ln dashlong" style="--c:${cssv('--coupon')}"></span><span>Couponbarrière (${p.barriereCoupon}%)</span></div>
   </div>`;
