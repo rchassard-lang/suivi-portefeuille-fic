@@ -889,9 +889,15 @@ function renderProductTab(p){
   if(title) title.textContent = label+' — historiek product vs index en EURO STOXX 50';
   const hint = document.getElementById('hintProd_'+p.id);
   if(hint) hint.textContent = 'Productwaardering (%), '+p.indice+' en EURO STOXX 50 (marktreferentie) herbasis 100, sinds lancering op '+new Date(p.emission).toLocaleDateString('nl-NL');
+  const toX = d => new Date(d).getTime();
+  // Marktreferentie EURO STOXX 50, herbasis 100 op de eerste beschikbare slotkoers vanaf de uitgifte
+  const stoxxFrom = STOXX50.filter(o=>o.date>=p.emission);
+  const stoxxPts = stoxxFrom.length ? stoxxFrom.map(o=>({x:toX(o.date), y:o.close/stoxxFrom[0].close*100})) : [];
+  const stoxxPerf = stoxxPts.length ? stoxxPts[stoxxPts.length-1].y-100 : null;
+  const stoxxTxt = stoxxPerf==null ? '' : '<br>EURO STOXX 50: '+(stoxxPerf>=0?'+':'')+stoxxPerf.toFixed(1)+'%';
   const kpis = [
     {lbl:'Productperformance', val:p.nonCote?'—':(p.valo-100>=0?'+':'')+(p.valo-100).toFixed(1)+'%', sub:p.nonCote?'a pari, niet genoteerd':'op '+new Date(p.dateRelevé).toLocaleDateString('nl-NL'), cls:p.valo-100>=0?'pos':'neg'},
-    {lbl:'Indexperformance sinds lancering', val:(p.perfIndice>=0?'+':'')+p.perfIndice.toFixed(1)+'%', sub:p.indiceShort, cls:p.perfIndice>=0?'pos':'neg'},
+    {lbl:'Indexperformance sinds lancering', val:(p.perfIndice>=0?'+':'')+p.perfIndice.toFixed(1)+'%', sub:p.indiceShort+stoxxTxt, cls:p.perfIndice>=0?'pos':'neg'},
     {lbl:'Marge tot kapitaalbarrière', val:p.distCapital>=0?'−'+p.distCapital.toFixed(1)+'%':'+'+(-p.distCapital).toFixed(1)+'%', sub:(p.distCapital<0?'te herwinnen, ':'')+'barrière op '+p.barriereCapital+'%', color:cssv('--barrier')},
     {lbl:'Marge tot couponbarrière', val:p.distCoupon>=0?'−'+p.distCoupon.toFixed(1)+'%':'+'+(-p.distCoupon).toFixed(1)+'%', sub:(p.distCoupon<0?'te herwinnen, ':'')+'barrière op '+p.barriereCoupon+'%', color:cssv('--coupon')},
   ];
@@ -920,7 +926,6 @@ function renderProductTab(p){
   }
 
   // Lineaire tijdas (proportioneel met de werkelijke tijd), van uitgifte tot doeldatum
-  const toX = d => new Date(d).getTime();
   const xMin = toX(p.emission);
   const xMax = toX(p.cible);
   const valoPts = hist.dates.map((d,i)=>({x:toX(d), y:hist.valoSeries[i]})).filter(pt=>pt.y!=null);
@@ -928,9 +933,6 @@ function renderProductTab(p){
   const barCapPts = [{x:xMin,y:p.barriereCapital},{x:xMax,y:p.barriereCapital}];
   const barCoupPts = [{x:xMin,y:p.barriereCoupon},{x:xMax,y:p.barriereCoupon}];
   const potPts = [{x:xMax,y:p.valeurPot}];
-  // Marktreferentie EURO STOXX 50, herbasis 100 op de eerste beschikbare slotkoers vanaf de uitgifte
-  const stoxxFrom = STOXX50.filter(o=>o.date>=p.emission);
-  const stoxxPts = stoxxFrom.length ? stoxxFrom.map(o=>({x:toX(o.date), y:o.close/stoxxFrom[0].close*100})) : [];
 
   const allVals = [...valoPts.map(v=>v.y), ...indicePts.map(v=>v.y), ...stoxxPts.map(v=>v.y), p.barriereCapital, p.barriereCoupon, p.valeurPot];
   const yMin = Math.floor((Math.min(...allVals)-5)/10)*10;
@@ -990,9 +992,9 @@ function renderProductTab(p){
   if(legendEl) legendEl.innerHTML = `<div class="line-legend">
     <div class="item"><span class="ln solid" style="--c:${col}"></span><span>Productwaardering</span></div>
     <div class="item"><span class="ln" style="--c:${cssv('--muted')}"></span><span>Onderliggende index (herbasis 100 = uitgifte)</span></div>
+    <div class="item"><span class="ln dashlong" style="--c:${cssv('--bench')}"></span><span>EURO STOXX 50 — marktreferentie (koersindex, herbasis 100 = uitgifte)</span></div>
     <div class="item"><span class="ln dotted" style="--c:${cssv('--barrier')}"></span><span>Kapitaalbarrière (${p.barriereCapital}%)</span></div>
     <div class="item"><span class="ln dashlong" style="--c:${cssv('--coupon')}"></span><span>Couponbarrière (${p.barriereCoupon}%)</span></div>
-    <div class="item"><span class="ln dashlong" style="--c:${cssv('--bench')}"></span><span>EURO STOXX 50 — marktreferentie (koersindex, herbasis 100 = uitgifte)</span></div>
   </div>`;
 }
 ['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9'].forEach(id=>renderProductTab(P.find(p=>p.id===id)));
