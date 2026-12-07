@@ -25,10 +25,12 @@
   </div>
 </div>
 <div class="frame-wrap">
-  <iframe id="frame-nl" class="active" src="nl.html" title="Suivi Portefeuille NL"></iframe>
-  <iframe id="frame-fr" src="fr.html" title="Suivi Portefeuille FR"></iframe>
+  <iframe id="frame-nl" class="active" title="Suivi Portefeuille NL"></iframe>
+  <iframe id="frame-fr" title="Suivi Portefeuille FR"></iframe>
 </div>
 <script>
+// Anti-cache : force le navigateur à recharger la dernière version publiée des pages à chaque ouverture
+(function(){ const v=Date.now(); document.getElementById('frame-nl').src='nl.html?v='+v; document.getElementById('frame-fr').src='fr.html?v='+v; })();
 document.querySelectorAll('.tab-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
