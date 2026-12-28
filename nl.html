@@ -568,8 +568,8 @@ new Chart(document.getElementById('cPerf'),{type:'bar',data:{labels:P.map(p=>com
   ]},
   options:{layout:{padding:{top:20,bottom:16}},plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:12}},
     datalabels:{display:true,color:cssv('--ink2'),font:{weight:'700',size:11},
-      formatter:(v)=>(v>=0?'+':'')+v.toFixed(1)+"%"},
-    tooltip:{callbacks:{title:items=>items.length?prodLabel(P[items[0].dataIndex]):'',label:c=>c.dataset.label+": "+(c.raw>=0?'+':'')+c.raw.toFixed(2)+(c.datasetIndex===0?" pts":"%")}}},
+      formatter:(v,ctx)=>(ctx.datasetIndex===1&&P[ctx.dataIndex].sansPerfIndice)?'—':(v>=0?'+':'')+v.toFixed(1)+"%"},
+    tooltip:{callbacks:{title:items=>items.length?prodLabel(P[items[0].dataIndex]):'',label:c=>(c.datasetIndex===1&&P[c.dataIndex].sansPerfIndice)?c.dataset.label+": —":c.dataset.label+": "+(c.raw>=0?'+':'')+c.raw.toFixed(2)+(c.datasetIndex===0?" pts":"%")}}},
     scales:{y:{ticks:{callback:v=>(v>=0?'+':'')+v+"%"},grid:{color:cssv('--line')},grace:'12%'},x:{grid:{display:false},ticks:{font:{size:10},maxRotation:0,minRotation:0,autoSkip:false}}}}});
 const palette=P.map(p=>cssv(p.color.replace('var(','').replace(')','')));
 const allDates = Array.from(new Set([
@@ -962,7 +962,7 @@ function renderProductTab(p){
   const stoxxTxt = stoxxPerf==null ? '' : '<br>EURO STOXX 50: '+(stoxxPerf>=0?'+':'')+stoxxPerf.toFixed(1)+'%';
   const kpis = [
     {lbl:'Productperformance', val:p.nonCote?'—':(p.valo-100>=0?'+':'')+(p.valo-100).toFixed(1)+'%', sub:p.nonCote?'a pari, niet genoteerd':'op '+new Date(p.dateRelevé).toLocaleDateString('nl-NL'), cls:p.valo-100>=0?'pos':'neg'},
-    {lbl:'Indexperformance sinds lancering', val:(p.perfIndice>=0?'+':'')+p.perfIndice.toFixed(1)+'%', sub:p.indiceShort+stoxxTxt, cls:p.perfIndice>=0?'pos':'neg'},
+    {lbl:'Indexperformance sinds lancering', val:p.sansPerfIndice?'—':(p.perfIndice>=0?'+':'')+p.perfIndice.toFixed(1)+'%', sub:p.indiceShort+(p.sansPerfIndice?' · beginniveau nog niet vastgesteld':stoxxTxt), cls:p.sansPerfIndice?'':(p.perfIndice>=0?'pos':'neg')},
     {lbl:'Marge tot kapitaalbarrière', val:p.distCapital>=0?'−'+p.distCapital.toFixed(1)+'%':'+'+(-p.distCapital).toFixed(1)+'%', sub:(p.distCapital<0?'te herwinnen, ':'')+'barrière op '+p.barriereCapital+'%', color:cssv('--barrier')},
     {lbl:'Marge tot couponbarrière', val:p.distCoupon>=0?'−'+p.distCoupon.toFixed(1)+'%':'+'+(-p.distCoupon).toFixed(1)+'%', sub:(p.distCoupon<0?'te herwinnen, ':'')+'barrière op '+p.barriereCoupon+'%', color:cssv('--coupon')},
   ];

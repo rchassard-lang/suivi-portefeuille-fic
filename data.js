@@ -1,5 +1,6 @@
 // Données du suivi FIC SAA, communes aux versions FR et NL.
 // REF : référentiel produits. nonCote:true = produit sans prix BID Altitude, valorisé au pair, y compris dans la valeur de marché et la performance globale.
+// sansPerfIndice:true = niveau initial du sous-jacent pas encore fixé : la performance du sous-jacent (0 par convention dans OBS) est affichée « — ».
 // OBS : prix indicatifs BID Altitude (date = date de valorisation).
 // STOXX50 : clôtures EURO STOXX 50 (indice prix ^STOXX50E, Yahoo Finance), référence de marché.
 const RATINGS = {
@@ -20,7 +21,7 @@ const REF = [
   {id:"FR001401BVU9", nom:"Click SG Europe US", emetteur:"Société Générale", sousjacent:"SOUSEUD5", indice:"Solactive US Europe 40/60 Daily Weighted Select 5% AR", indiceShort:"Europe US", notionnel:1000000, emission:"2026-11-04",
    couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2036-11-25", color:"var(--sg)"},
   {id:"FR001401DNL1", nom:"Click SG Europe US II", emetteur:"Société Générale", sousjacent:"SOUSEUD5", indice:"Solactive US Europe 40/60 Daily Weighted Select 5% AR", indiceShort:"Europe US II", notionnel:500000, emission:"2026-12-28",
-   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2037-01-15", color:"var(--sg2)", nonCote:true},
+   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2037-01-15", color:"var(--sg2)", nonCote:true, sansPerfIndice:true},
 ];
 const OBS = [
   { date:"2025-09-01", valos:{ "DE000UQ0MWF3":{valo:97.11, perfIndice:-1.94} } },
