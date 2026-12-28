@@ -1,8 +1,21 @@
-// Données du suivi FIC SAA, communes aux versions FR et NL.
-// REF : référentiel produits. nonCote:true = produit sans prix BID Altitude, valorisé au pair, y compris dans la valeur de marché et la performance globale.
-// sansPerfIndice:true = niveau initial du sous-jacent pas encore fixé : la performance du sous-jacent (0 par convention dans OBS) est affichée « — ».
+// Données du suivi FIC SAA, communes aux versions FR et NL. Les pages fr.html et nl.html sont entièrement pilotées par ce fichier.
+//
+// AJOUTER UN PRODUIT (aucune modification des pages HTML n'est nécessaire) :
+//  1. Une ligne dans REF : id (ISIN), nom (« Click … » ou « Digit … »), emetteur, sousjacent (ticker), indice, indiceShort, notionnel,
+//     emission, couponPct et clickYears (valeur potentielle = 100 + couponPct × clickYears, ou valeurPot fixé directement),
+//     barriereCoupon, barriereCapital, cible (date de la valeur potentielle), color (« #rrggbb » ou variable CSS existante).
+//     Deux produits de mêmes type, émetteur et indiceShort doivent être distingués par indiceShort (ex. « Europe US II »).
+//  2. Son descriptif dans REF_DETAIL_FR et dans REF_DETAIL_NL (en bas de ce fichier), rédigé à partir de la term sheet.
+//  3. Une première ligne OBS à la date d'émission : { date:"AAAA-MM-JJ", valos:{ "ISIN":{valo:100, perfIndice:0} } }.
+//  4. Si l'émetteur est nouveau : sa notation dans RATINGS.
+//  La tâche hebdomadaire lit REF : elle suit automatiquement tout produit qui s'y trouve.
+//
+// REF : référentiel produits.
+//   nonCote:true = produit sans prix BID Altitude, valorisé au pair, y compris dans la valeur de marché et la performance globale.
+//   sansPerfIndice:true = niveau initial du sous-jacent pas encore fixé : la performance du sous-jacent (0 par convention dans OBS) est affichée « — ».
 // OBS : prix indicatifs BID Altitude (date = date de valorisation).
 // STOXX50 : clôtures EURO STOXX 50 (indice prix ^STOXX50E, Yahoo Finance), référence de marché.
+// REF_DETAIL_FR / REF_DETAIL_NL : descriptifs des produits (onglet « Par produit » et tableau des caractéristiques).
 const RATINGS = {
   "UBS": "S&P A+ / Moody's Aa2",
   "BNP Paribas": "S&P A+ / Moody's Aa3",
@@ -368,3 +381,127 @@ const STOXX50 = [
   {date:"2026-07-27", close:6282.21}, {date:"2026-07-28", close:6289.51},
   {date:"2026-07-29", close:6248.84}, {date:"2026-07-30", close:6344.4}, {date:"2026-07-31", close:6358.01}, {date:"2026-08-03", close:6426.5}, {date:"2026-08-04", close:6486.7}, {date:"2026-08-05", close:6476.98}, {date:"2026-08-06", close:6502.56}, {date:"2026-08-07", close:6523.86}, {date:"2026-08-10", close:6535.62}, {date:"2026-08-11", close:6551.22}, {date:"2026-08-12", close:6533.99}, {date:"2026-08-13", close:6545.47}, {date:"2026-08-14", close:6539.59}, {date:"2026-08-17", close:6530.45}, {date:"2026-08-18", close:6468.17}, {date:"2026-08-19", close:6444.46}, {date:"2026-08-20", close:6422.06}, {date:"2026-08-21", close:6462.22}, {date:"2026-08-24", close:6447.98}, {date:"2026-08-25", close:6455.63}, {date:"2026-08-26", close:6470.74}, {date:"2026-08-27", close:6424.73}, {date:"2026-08-28", close:6485.67}, {date:"2026-08-31", close:6420.16}, {date:"2026-09-01", close:6368.98}, {date:"2026-09-02", close:6362.15}, {date:"2026-09-03", close:6382.59}, {date:"2026-09-04", close:6392.93}, {date:"2026-09-07", close:6403.99}, {date:"2026-09-08", close:6413.17}, {date:"2026-09-09", close:6311.56}, {date:"2026-09-10", close:6268.97}, {date:"2026-09-11", close:6325.13}, {date:"2026-09-14", close:6260.38}, {date:"2026-09-15", close:6236.5}, {date:"2026-09-16", close:6266.5}, {date:"2026-09-17", close:6322.9}, {date:"2026-09-18", close:6236.2}, {date:"2026-09-21", close:6318.2}, {date:"2026-09-22", close:6324.72}, {date:"2026-09-23", close:6299.82}, {date:"2026-09-24", close:6272.5}, {date:"2026-09-25", close:6302.82}, {date:"2026-09-28", close:6301.28}, {date:"2026-09-29", close:6320.26}, {date:"2026-09-30", close:6269.02}, {date:"2026-10-01", close:6175.45}, {date:"2026-10-02", close:6238.5}, {date:"2026-10-05", close:6242.14}, {date:"2026-10-06", close:6272.23}, {date:"2026-10-07", close:6180.29}, {date:"2026-10-08", close:6126.73}, {date:"2026-10-09", close:6173.37}, {date:"2026-10-12", close:6201.21}, {date:"2026-10-13", close:6167.01}, {date:"2026-10-14", close:6190.37}, {date:"2026-10-15", close:6168.26}, {date:"2026-10-16", close:6204.23}, {date:"2026-10-19", close:6144.81}, {date:"2026-10-20", close:6121.66}, {date:"2026-10-21", close:6207.52}, {date:"2026-10-22", close:6087.01}, {date:"2026-10-23", close:6068.22}, {date:"2026-10-26", close:6116.23}, {date:"2026-10-27", close:6164.69}, {date:"2026-10-28", close:6167.81}, {date:"2026-10-29", close:6207.07}, {date:"2026-10-30", close:6131.31}, {date:"2026-11-02", close:6176.06}, {date:"2026-11-03", close:6144.56}, {date:"2026-11-04", close:6265.71}, {date:"2026-11-05", close:6231.54}, {date:"2026-11-06", close:6170.49}, {date:"2026-11-09", close:6290.45}, {date:"2026-11-10", close:6327.87}, {date:"2026-11-11", close:6393.39}, {date:"2026-11-12", close:6398.98}, {date:"2026-11-13", close:6386.86}, {date:"2026-11-16", close:6348.35}, {date:"2026-11-17", close:6212.11}, {date:"2026-11-18", close:6154.39}, {date:"2026-11-19", close:6113.86}, {date:"2026-11-20", close:5941.95}, {date:"2026-11-23", close:6074.47}, {date:"2026-11-24", close:6003.76}, {date:"2026-11-25", close:5894.46}, {date:"2026-11-26", close:6014.74}, {date:"2026-11-27", close:6089.2}, {date:"2026-11-30", close:6092.09}, {date:"2026-12-01", close:6137.36}, {date:"2026-12-02", close:6210.59}, {date:"2026-12-03", close:6221.01}, {date:"2026-12-04", close:6201.54}, {date:"2026-12-07", close:6188.39}, {date:"2026-12-08", close:6173.87}, {date:"2026-12-09", close:6210.3}, {date:"2026-12-10", close:6120.96}, {date:"2026-12-11", close:6075.43}, {date:"2026-12-14", close:6075.15}, {date:"2026-12-15", close:6008.3}, {date:"2026-12-16", close:5948.72}, {date:"2026-12-17", close:6051.28}, {date:"2026-12-18", close:6120.59}, {date:"2026-12-21", close:6160.26}, {date:"2026-12-22", close:6173.03}, {date:"2026-12-23", close:6241.5}
 ];
+
+// Descriptifs des produits, version française.
+const REF_DETAIL_FR = {
+  "DE000UQ0MWF3": {nomOfficiel:"Digital Boost Sovereignty Note", emetteurLegal:"UBS AG (London Branch)", ticker:"MQDSOV50",
+    indiceOfficiel:"Merqube Eurozone Sovereignty 10 Basket 50 Point Decrement GTR EUR", maturite:"2034-09-04", barriereCapitalTxt:"50% (-50%), à maturité",
+    clickTxt:"N/A (pas de click)", clickBarriereTxt:"80% (-20%), à maturité", couponTxt:"108% (12% par année écoulée)",
+    typeProduit:"Note Airbag (Digital) — coupon conditionnel à maturité, sans click intermédiaire",
+    mecanisme:[
+      "Si le sous-jacent est <b>supérieur ou égal à la <span style=\"color:var(--coupon)\">barrière coupon (80%)</span></b> à maturité : remboursement à 100% du nominal + coupon de <b>108%</b> (12%/an sur 9 ans).",
+      "Si le sous-jacent est <b>entre la <span style=\"color:var(--barrier)\">barrière de protection (50%)</span> et la <span style=\"color:var(--coupon)\">barrière coupon (80%)</span></b> : remboursement à 100% du nominal, sans coupon.",
+      "Si le sous-jacent est <b>inférieur à <span style=\"color:var(--barrier)\">50%</span></b> de son niveau initial : capital remboursé à due proportion de la baisse du sous-jacent (perte en capital)."
+    ]},
+  "XS3080432829": {nomOfficiel:"Digital Boost Titans Note", emetteurLegal:"BNP Paribas Issuance BV (Gar. BNP Paribas)", ticker:"TITANEST",
+    indiceOfficiel:"Bloomberg Eurozone Titans Select Decrement 50 Point Index", maturite:"2034-09-18", barriereCapitalTxt:"50% (-50%), à maturité",
+    clickTxt:"N/A (pas de click)", clickBarriereTxt:"86% (-14%), à maturité", couponTxt:"108% (12% par année écoulée)",
+    typeProduit:"Note Airbag (Digital) — coupon conditionnel à maturité, sans click intermédiaire",
+    mecanisme:[
+      "Si le sous-jacent est <b>supérieur ou égal à la <span style=\"color:var(--coupon)\">barrière coupon (86%)</span></b> à maturité : remboursement à 100% du nominal + coupon de <b>108%</b> (12%/an sur 9 ans).",
+      "Si le sous-jacent est <b>entre la <span style=\"color:var(--barrier)\">barrière de protection (50%)</span> et la <span style=\"color:var(--coupon)\">barrière coupon (86%)</span></b> : remboursement à 100% du nominal, sans coupon.",
+      "Si le sous-jacent est <b>inférieur à <span style=\"color:var(--barrier)\">50%</span></b> de son niveau initial : capital remboursé à due proportion de la baisse du sous-jacent (perte en capital)."
+    ]},
+  "FR0014015IH0": {nomOfficiel:"Click & Lock Yield Note", emetteurLegal:"Natixis Structured Issuance (Gar. Natixis)", ticker:"EZLEADDG",
+    indiceOfficiel:"iEdge Eurozone Leaders 10 EW Decrement 50 Points GTR Index", maturite:"2036-02-12", barriereCapitalTxt:"50% (-50%), à maturité",
+    clickTxt:"03/02/2031 puis annuellement", clickBarriereTxt:"100% (année 5), dégressive -5%/an jusqu'à 80% (année 9)", couponTxt:"12%/an jusqu'au click, puis 3%/an capitalisé",
+    typeProduit:"Click Switch To Bond — coupon acté et capitalisé au 1er franchissement de la barrière Click, sinon bonus final ou barrière de protection",
+    mecanisme:[
+      "À chaque date de constatation annuelle à partir de l'année 5, si le sous-jacent est <b>supérieur ou égal à la <span style=\"color:var(--coupon)\">barrière Click</span></b> de l'année (100% en année 5, dégressive de -5%/an jusqu'à 80% en année 9) : les coupons sont actés et, avec le nominal, placés à un taux fixe de <b>3%/an</b> jusqu'à maturité.",
+      "Si la barrière Click n'a jamais été activée et qu'à l'échéance finale (année 10) le sous-jacent est <b>supérieur ou égal à 75%</b> de son niveau initial : remboursement de 100% du nominal + coupon de <b>120%</b>.",
+      "Si la barrière Click n'a jamais été activée et qu'à l'échéance le sous-jacent est <b>inférieur à la <span style=\"color:var(--barrier)\">barrière de protection (50%)</span></b> : capital remboursé à due proportion de la baisse du sous-jacent (perte en capital)."
+    ]},
+  "XS3266363558": {nomOfficiel:"Click Switch To Bond", emetteurLegal:"BNP Paribas Issuance BV (Gar. BNP Paribas)", ticker:"MSOVERNT",
+    indiceOfficiel:"Morningstar Eurozone Sovereignty Selection Fixed Basket Decrement 50", maturite:"2038-04-01", barriereCapitalTxt:"50% (-50%), à maturité",
+    clickTxt:"25/03/2031 puis annuellement", clickBarriereTxt:"100% (année 5), dégressive -5,25%/an jusqu'à 63,25% (année 12)", couponTxt:"12%/an jusqu'au click, puis 3%/an capitalisé",
+    typeProduit:"Click Switch To Bond (12Y) — coupon acté et capitalisé au 1er franchissement de la barrière Click, sinon bonus final ou barrière de protection",
+    mecanisme:[
+      "À chaque date de constatation annuelle à partir de l'année 5, si le sous-jacent est <b>supérieur ou égal à la <span style=\"color:var(--coupon)\">barrière Click</span></b> de l'année (100% en année 5, dégressive de -5,25%/an jusqu'à 63,25% en année 12) : les coupons sont actés et, avec le nominal, placés à un taux fixe de <b>3%/an</b> jusqu'à maturité.",
+      "Si la barrière Click n'a jamais été activée et qu'à l'échéance finale (année 12) le sous-jacent est <b>supérieur ou égal à 63,25%</b> de son niveau initial : remboursement de 100% du nominal + coupon de <b>144%</b>.",
+      "Si la barrière Click n'a jamais été activée et qu'à l'échéance le sous-jacent est <b>inférieur à la <span style=\"color:var(--barrier)\">barrière de protection (50%)</span></b> : capital remboursé à due proportion de la baisse du sous-jacent (perte en capital)."
+    ]},
+  "FR001401BVU9": {nomOfficiel:"Digit Click Bond", emetteurLegal:"SG Issuer (Gar. Société Générale)", ticker:"SOUSEUD5",
+    indiceOfficiel:"Solactive US Europe 40/60 Daily Weighted Select 5% AR Index", maturite:"2036-11-25", barriereCapitalTxt:"70% (-30%), à maturité, sauf click intervenu",
+    clickTxt:"12/11/2031 puis annuellement", clickBarriereTxt:"98% (-2%), années 5 à 10", couponTxt:"77% (année 5), 84%, 90%, 96%, 100%, 105% (année 10), versé à l'échéance",
+    typeProduit:"Digit Click Bond — coupon acté au premier franchissement de la barrière de 98%, versé à l'échéance",
+    mecanisme:[
+      "À chaque date d'évaluation annuelle de l'année 5 à l'année 10 (12/11/2031 à 12/11/2036), si le sous-jacent est pour la première fois <b>supérieur ou égal à la <span style=\"color:var(--coupon)\">barrière de 98%</span></b> de son niveau initial : le coupon de l'année est définitivement acquis (<b>77%</b> en année 5, puis 84%, 90%, 96%, 100% et <b>105%</b> en année 10). Il est versé avec le nominal à l'échéance du 25/11/2036 : pas de remboursement anticipé.",
+      "Si un coupon a été acquis, le capital est remboursé à 100% à l'échéance, quel que soit le niveau final du sous-jacent.",
+      "Si aucun coupon n'a été acquis et qu'à l'échéance le sous-jacent est <b>supérieur ou égal à la <span style=\"color:var(--barrier)\">barrière de protection (70%)</span></b> : remboursement de 100% du nominal, sans coupon.",
+      "Si aucun coupon n'a été acquis et qu'à l'échéance le sous-jacent est <b>inférieur à <span style=\"color:var(--barrier)\">70%</span></b> de son niveau initial : capital remboursé à due proportion de la baisse du sous-jacent (perte en capital).",
+      "Niveau initial : 1 256,56 points, moyenne des clôtures des 21/10, 04/11 et 18/11/2026."
+    ]},
+  "FR001401DNL1": {nomOfficiel:"Digit Click Bond", emetteurLegal:"SG Issuer (Gar. Société Générale)", ticker:"SOUSEUD5",
+    indiceOfficiel:"Solactive US Europe 40/60 Daily Weighted Select 5% AR Index", maturite:"2037-01-15", barriereCapitalTxt:"70% (-30%), à maturité, sauf click intervenu",
+    clickTxt:"08/01/2032 puis annuellement", clickBarriereTxt:"98% (-2%), années 5 à 10", couponTxt:"77% (année 5), 84%, 90%, 96%, 100%, 105% (année 10), versé à l'échéance",
+    typeProduit:"Digit Click Bond — coupon acté au premier franchissement de la barrière de 98%, versé à l'échéance ; non coté à ce jour, valorisé au pair (y compris dans la valeur de marché et la performance globale)",
+    mecanisme:[
+      "À chaque date d'évaluation annuelle de l'année 5 à l'année 10 (08/01/2032 à 08/01/2037), si le sous-jacent est pour la première fois <b>supérieur ou égal à la <span style=\"color:var(--coupon)\">barrière de 98%</span></b> de son niveau initial : le coupon de l'année est définitivement acquis (<b>77%</b> en année 5, puis 84%, 90%, 96%, 100% et <b>105%</b> en année 10). Il est versé avec le nominal à l'échéance du 15/01/2037 : pas de remboursement anticipé.",
+      "Si un coupon a été acquis, le capital est remboursé à 100% à l'échéance, quel que soit le niveau final du sous-jacent.",
+      "Si aucun coupon n'a été acquis et qu'à l'échéance le sous-jacent est <b>supérieur ou égal à la <span style=\"color:var(--barrier)\">barrière de protection (70%)</span></b> : remboursement de 100% du nominal, sans coupon.",
+      "Si aucun coupon n'a été acquis et qu'à l'échéance le sous-jacent est <b>inférieur à <span style=\"color:var(--barrier)\">70%</span></b> de son niveau initial : capital remboursé à due proportion de la baisse du sous-jacent (perte en capital).",
+      "Niveau initial : moyenne des clôtures des 14/12/2026, 28/12/2026 et 08/01/2027, connue après cette dernière date ; d'ici là, la performance du sous-jacent est affichée à 0%. Produit sans prix indicatif Altitude à ce jour : valorisé au pair (100%) en attendant la première cotation."
+    ]},
+};
+
+// Descriptifs des produits, version néerlandaise.
+const REF_DETAIL_NL = {
+  "DE000UQ0MWF3": {nomOfficiel:"Digital Boost Sovereignty Note", emetteurLegal:"UBS AG (London Branch)", ticker:"MQDSOV50",
+    indiceOfficiel:"Merqube Eurozone Sovereignty 10 Basket 50 Point Decrement GTR EUR", maturite:"2034-09-04", barriereCapitalTxt:"50% (-50%), op vervaldag",
+    clickTxt:"N.v.t. (geen click)", clickBarriereTxt:"80% (-20%), op vervaldag", couponTxt:"108% (12% per verstreken jaar)",
+    typeProduit:"Airbag Note (Digital) — voorwaardelijke coupon op vervaldag, zonder tussentijdse click",
+    mecanisme:[
+      "Is de onderliggende waarde op vervaldag <b>groter dan of gelijk aan de <span style=\"color:var(--coupon)\">couponbarrière (80%)</span></b>: terugbetaling van 100% van het nominaal + coupon van <b>108%</b> (12%/jaar over 9 jaar).",
+      "Ligt de onderliggende waarde <b>tussen de <span style=\"color:var(--barrier)\">beschermingsbarrière (50%)</span> en de <span style=\"color:var(--coupon)\">couponbarrière (80%)</span></b>: terugbetaling van 100% van het nominaal, zonder coupon.",
+      "Is de onderliggende waarde <b>lager dan <span style=\"color:var(--barrier)\">50%</span></b> van haar beginniveau: kapitaal terugbetaald in verhouding tot de daling van de onderliggende waarde (kapitaalverlies)."
+    ]},
+  "XS3080432829": {nomOfficiel:"Digital Boost Titans Note", emetteurLegal:"BNP Paribas Issuance BV (garant BNP Paribas)", ticker:"TITANEST",
+    indiceOfficiel:"Bloomberg Eurozone Titans Select Decrement 50 Point Index", maturite:"2034-09-18", barriereCapitalTxt:"50% (-50%), op vervaldag",
+    clickTxt:"N.v.t. (geen click)", clickBarriereTxt:"86% (-14%), op vervaldag", couponTxt:"108% (12% per verstreken jaar)",
+    typeProduit:"Airbag Note (Digital) — voorwaardelijke coupon op vervaldag, zonder tussentijdse click",
+    mecanisme:[
+      "Is de onderliggende waarde op vervaldag <b>groter dan of gelijk aan de <span style=\"color:var(--coupon)\">couponbarrière (86%)</span></b>: terugbetaling van 100% van het nominaal + coupon van <b>108%</b> (12%/jaar over 9 jaar).",
+      "Ligt de onderliggende waarde <b>tussen de <span style=\"color:var(--barrier)\">beschermingsbarrière (50%)</span> en de <span style=\"color:var(--coupon)\">couponbarrière (86%)</span></b>: terugbetaling van 100% van het nominaal, zonder coupon.",
+      "Is de onderliggende waarde <b>lager dan <span style=\"color:var(--barrier)\">50%</span></b> van haar beginniveau: kapitaal terugbetaald in verhouding tot de daling van de onderliggende waarde (kapitaalverlies)."
+    ]},
+  "FR0014015IH0": {nomOfficiel:"Click & Lock Yield Note", emetteurLegal:"Natixis Structured Issuance (garant Natixis)", ticker:"EZLEADDG",
+    indiceOfficiel:"iEdge Eurozone Leaders 10 EW Decrement 50 Points GTR Index", maturite:"2036-02-12", barriereCapitalTxt:"50% (-50%), op vervaldag",
+    clickTxt:"03/02/2031 daarna jaarlijks", clickBarriereTxt:"100% (jaar 5), degressief -5%/jaar tot 80% (jaar 9)", couponTxt:"12%/jaar tot de click, daarna 3%/jaar gekapitaliseerd",
+    typeProduit:"Click Switch To Bond — coupon vastgeklikt en gekapitaliseerd bij de 1e doorbreking van de Click-barrière, anders eindbonus of beschermingsbarrière",
+    mecanisme:[
+      "Op elke jaarlijkse vaststellingsdatum vanaf jaar 5, indien de onderliggende waarde <b>groter dan of gelijk is aan de <span style=\"color:var(--coupon)\">Click-barrière</span></b> van dat jaar (100% in jaar 5, degressief met -5%/jaar tot 80% in jaar 9): de coupons worden vastgeklikt en, samen met het nominaal, belegd tegen een vaste rente van <b>3%/jaar</b> tot vervaldag.",
+      "Werd de Click-barrière nooit geactiveerd en is de onderliggende waarde op de eindvervaldag (jaar 10) <b>groter dan of gelijk aan 75%</b> van haar beginniveau: terugbetaling van 100% van het nominaal + coupon van <b>120%</b>.",
+      "Werd de Click-barrière nooit geactiveerd en is de onderliggende waarde op vervaldag <b>lager dan de <span style=\"color:var(--barrier)\">beschermingsbarrière (50%)</span></b>: kapitaal terugbetaald in verhouding tot de daling van de onderliggende waarde (kapitaalverlies)."
+    ]},
+  "XS3266363558": {nomOfficiel:"Click Switch To Bond", emetteurLegal:"BNP Paribas Issuance BV (garant BNP Paribas)", ticker:"MSOVERNT",
+    indiceOfficiel:"Morningstar Eurozone Sovereignty Selection Fixed Basket Decrement 50", maturite:"2038-04-01", barriereCapitalTxt:"50% (-50%), op vervaldag",
+    clickTxt:"25/03/2031 daarna jaarlijks", clickBarriereTxt:"100% (jaar 5), degressief -5,25%/jaar tot 63,25% (jaar 12)", couponTxt:"12%/jaar tot de click, daarna 3%/jaar gekapitaliseerd",
+    typeProduit:"Click Switch To Bond (12Y) — coupon vastgeklikt en gekapitaliseerd bij de 1e doorbreking van de Click-barrière, anders eindbonus of beschermingsbarrière",
+    mecanisme:[
+      "Op elke jaarlijkse vaststellingsdatum vanaf jaar 5, indien de onderliggende waarde <b>groter dan of gelijk is aan de <span style=\"color:var(--coupon)\">Click-barrière</span></b> van dat jaar (100% in jaar 5, degressief met -5,25%/jaar tot 63,25% in jaar 12): de coupons worden vastgeklikt en, samen met het nominaal, belegd tegen een vaste rente van <b>3%/jaar</b> tot vervaldag.",
+      "Werd de Click-barrière nooit geactiveerd en is de onderliggende waarde op de eindvervaldag (jaar 12) <b>groter dan of gelijk aan 63,25%</b> van haar beginniveau: terugbetaling van 100% van het nominaal + coupon van <b>144%</b>.",
+      "Werd de Click-barrière nooit geactiveerd en is de onderliggende waarde op vervaldag <b>lager dan de <span style=\"color:var(--barrier)\">beschermingsbarrière (50%)</span></b>: kapitaal terugbetaald in verhouding tot de daling van de onderliggende waarde (kapitaalverlies)."
+    ]},
+  "FR001401BVU9": {nomOfficiel:"Digit Click Bond", emetteurLegal:"SG Issuer (garant Société Générale)", ticker:"SOUSEUD5",
+    indiceOfficiel:"Solactive US Europe 40/60 Daily Weighted Select 5% AR Index", maturite:"2036-11-25", barriereCapitalTxt:"70% (-30%), op vervaldag, tenzij click plaatsvond",
+    clickTxt:"12/11/2031 daarna jaarlijks", clickBarriereTxt:"98% (-2%), jaar 5 tot 10", couponTxt:"77% (jaar 5), 84%, 90%, 96%, 100%, 105% (jaar 10), uitbetaald op vervaldag",
+    typeProduit:"Digit Click Bond — coupon vastgeklikt bij de eerste doorbreking van de barrière van 98%, uitbetaald op vervaldag",
+    mecanisme:[
+      "Op elke jaarlijkse waarderingsdatum van jaar 5 tot jaar 10 (12/11/2031 tot 12/11/2036), indien de onderliggende waarde voor het eerst <b>groter dan of gelijk is aan de <span style=\"color:var(--coupon)\">barrière van 98%</span></b> van haar beginniveau: de coupon van dat jaar is definitief verworven (<b>77%</b> in jaar 5, daarna 84%, 90%, 96%, 100% en <b>105%</b> in jaar 10). Hij wordt samen met het nominaal uitbetaald op de vervaldag van 25/11/2036: geen vervroegde terugbetaling.",
+      "Werd een coupon verworven, dan wordt het kapitaal op de vervaldag aan 100% terugbetaald, ongeacht het eindniveau van de onderliggende waarde.",
+      "Werd geen coupon verworven en is de onderliggende waarde op de vervaldag <b>groter dan of gelijk aan de <span style=\"color:var(--barrier)\">beschermingsbarrière (70%)</span></b>: terugbetaling van 100% van het nominaal, zonder coupon.",
+      "Werd geen coupon verworven en is de onderliggende waarde op de vervaldag <b>lager dan <span style=\"color:var(--barrier)\">70%</span></b> van haar beginniveau: kapitaal terugbetaald naar rato van de daling van de onderliggende waarde (kapitaalverlies).",
+      "Beginniveau: 1 256,56 punten, gemiddelde van de slotkoersen op 21/10, 04/11 en 18/11/2026."
+    ]},
+  "FR001401DNL1": {nomOfficiel:"Digit Click Bond", emetteurLegal:"SG Issuer (garant Société Générale)", ticker:"SOUSEUD5",
+    indiceOfficiel:"Solactive US Europe 40/60 Daily Weighted Select 5% AR Index", maturite:"2037-01-15", barriereCapitalTxt:"70% (-30%), op vervaldag, tenzij click plaatsvond",
+    clickTxt:"08/01/2032 daarna jaarlijks", clickBarriereTxt:"98% (-2%), jaar 5 tot 10", couponTxt:"77% (jaar 5), 84%, 90%, 96%, 100%, 105% (jaar 10), uitbetaald op vervaldag",
+    typeProduit:"Digit Click Bond — coupon vastgeklikt bij de eerste doorbreking van de barrière van 98%, uitbetaald op vervaldag; momenteel niet genoteerd, gewaardeerd a pari (ook in de marktwaarde en de totale performance)",
+    mecanisme:[
+      "Op elke jaarlijkse waarderingsdatum van jaar 5 tot jaar 10 (08/01/2032 tot 08/01/2037), indien de onderliggende waarde voor het eerst <b>groter dan of gelijk is aan de <span style=\"color:var(--coupon)\">barrière van 98%</span></b> van haar beginniveau: de coupon van dat jaar is definitief verworven (<b>77%</b> in jaar 5, daarna 84%, 90%, 96%, 100% en <b>105%</b> in jaar 10). Hij wordt samen met het nominaal uitbetaald op de vervaldag van 15/01/2037: geen vervroegde terugbetaling.",
+      "Werd een coupon verworven, dan wordt het kapitaal op de vervaldag aan 100% terugbetaald, ongeacht het eindniveau van de onderliggende waarde.",
+      "Werd geen coupon verworven en is de onderliggende waarde op de vervaldag <b>groter dan of gelijk aan de <span style=\"color:var(--barrier)\">beschermingsbarrière (70%)</span></b>: terugbetaling van 100% van het nominaal, zonder coupon.",
+      "Werd geen coupon verworven en is de onderliggende waarde op de vervaldag <b>lager dan <span style=\"color:var(--barrier)\">70%</span></b> van haar beginniveau: kapitaal terugbetaald naar rato van de daling van de onderliggende waarde (kapitaalverlies).",
+      "Beginniveau: gemiddelde van de slotkoersen op 14/12/2026, 28/12/2026 en 08/01/2027, gekend na die laatste datum; tot dan wordt de performance van de onderliggende waarde op 0% weergegeven. Product zonder indicatieve prijs van Altitude tot op heden: gewaardeerd a pari (100%) in afwachting van de eerste notering."
+    ]},
+};
