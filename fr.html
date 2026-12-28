@@ -54,6 +54,10 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 .section-title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin:38px 0 4px;padding-left:10px;border-left:3px solid var(--ink)}
 .chartbox{position:relative;height:260px}
 .chartbox.tall{height:300px}
+/* Carte dont le graphique occupe toute la hauteur disponible (alignée sur la carte voisine de la grille) */
+.card.fillh{display:flex;flex-direction:column}
+.card.fillh .chartbox{flex:1 1 auto;height:auto;min-height:300px}
+.card.fillh .chartbox canvas{position:absolute;inset:0}
 .bar-row{margin:38px 0 46px}
 .bar-row .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
 .bar-row .name{font-weight:600}
@@ -255,7 +259,7 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 
 <div class="section-title">Sécurité</div>
 <div class="grid g2" style="margin-top:16px;gap:40px">
-  <div class="card"><h2>Valo produit vs perf indice</h2><div class="hint">% du nominal / perf indice depuis émission</div><div class="chartbox tall"><canvas id="cPerf"></canvas></div></div>
+  <div class="card fillh"><h2>Valo produit vs perf indice</h2><div class="hint">% du nominal / perf indice depuis émission</div><div class="chartbox tall"><canvas id="cPerf"></canvas></div></div>
   <div class="card">
     <h2>Distance aux barrières</h2>
     <div class="hint">Baisse que l'indice peut absorber avant de casser chaque barrière</div>
@@ -270,7 +274,7 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 
 <div class="section-title">Valeur Potentielle</div>
 <div class="grid g2" style="margin-top:16px;gap:40px">
-  <div class="card">
+  <div class="card fillh">
     <h2>Valeur potentielle (coupon enclenché)</h2>
     <div class="hint">Valeur au click, scénario indice figé à aujourd'hui</div>
     <div class="chartbox tall"><canvas id="cPot"></canvas></div>
