@@ -15,7 +15,7 @@
 :root{
   --ink:#0f1b2d; --ink2:#33475b; --muted:#6b7a8d; --line:#e2e8f0;
   --bg:#f6f8fb; --card:#ffffff;
-  --ubs:#1f6feb; --bnp:#00915a; --nat:#e8833a; --bnp2:#0a5c8a; --sg:#c8102e; --sg2:#7b2d5e;
+  --ubs:#1f6feb; --bnp:#00915a; --nat:#e8833a; --bnp2:#5fbf95; --sg:#c8102e; --sg2:#ec8794;
   --pos:#0a8f5b; --neg:#c0392b; --accent:#0f1b2d;
   --barrier:#c0392b; --safe:#0a8f5b; --coupon:#c9820a; --bench:#000000;
 }
@@ -143,14 +143,18 @@ table.ref tr:last-child td.total{font-weight:800;border-top:2px solid var(--ink)
 .line-legend .ln.solid::after{border-top:3px solid var(--c)}
 .line-legend .ln.dotted::after{border-top:2px dotted var(--c)}
 .line-legend .ln.dashlong::after{border-top:3px dashed var(--c)}
-.frise{position:relative;height:236px;margin-top:30px}
-.frise-track{position:absolute;top:105px;left:10px;right:10px;height:2px;background:var(--line)}
+.frise{position:relative;height:238px;margin-top:14px}
+.frise-track{position:absolute;top:116px;left:10px;right:10px;height:2px;background:var(--line)}
 .frise-tick{position:absolute;width:1px;background:var(--muted);opacity:.45}
-.frise-yeartick{position:absolute;top:99px;height:12px;width:1px;background:var(--muted);opacity:.6}
-.frise-yearlabel{position:absolute;top:119px;font-size:9px;color:var(--muted);white-space:nowrap;transform:translateX(-50%);font-weight:600}
+.frise-yeartick{position:absolute;top:110px;height:12px;width:1px;background:var(--muted);opacity:.6}
+.frise-yearlabel{position:absolute;top:122px;font-size:9px;color:var(--muted);white-space:nowrap;transform:translateX(-50%);font-weight:600}
 .frise-date{position:absolute;font-size:10.5px;color:var(--ink2);white-space:nowrap;transform:translate(-50%,-100%);font-weight:700}
 .frise-date.below{transform:translateX(-50%)}
 .frise-bubble{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;white-space:nowrap;border:2px solid #fff;box-shadow:0 1px 4px rgba(15,27,45,.18);transform:translate(-50%,-50%);line-height:1;text-align:center}
+.frise-bar{position:absolute;width:16px;border-radius:3px;transform:translateX(-50%)}
+.frise-lab{position:absolute;font-size:10px;color:var(--ink2);white-space:nowrap;text-align:center;line-height:1.3;font-weight:600;transform:translate(-50%,-100%)}
+.frise-lab.below{transform:translateX(-50%)}
+.frise-lab b{display:block;font-size:12px;color:var(--ink);font-weight:800}
 .frise-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
 .frise-legend .item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2)}
 footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
@@ -260,7 +264,7 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 <div class="grid" style="margin-top:16px;grid-template-columns:1fr">
   <div class="card">
     <h2>Tijdlijn van de lanceringen</h2>
-    <div class="hint">Grootte van de bol proportioneel aan het verwerkte nominaal — nominaal weergegeven in de bol</div>
+    <div class="hint">Hoogte van het staafje evenredig met het verhandelde nominaal — één kleur per emittent</div>
     <div class="frise" id="friseTimeline"></div>
   </div>
 </div>
@@ -769,7 +773,7 @@ document.getElementById('refTable').innerHTML =
   const notMin = Math.min(...nots), notMax = Math.max(...nots);
   const diamOf = n => notMax===notMin ? (minD+maxD)/2 : minD + (maxD-minD)*(Math.sqrt(n)-Math.sqrt(notMin))/(Math.sqrt(notMax)-Math.sqrt(notMin));
   const bubbleTxt = n => n>=1000000 ? (n/1e6).toLocaleString('nl-NL',{maximumFractionDigits:1})+"M€" : Math.round(n/1000)+"k€";
-  const trackTop = 105, laneUp = 45, laneDown = 165;
+  const trackTop = 116, laneUp = 45, laneDown = 165;
   const dateGap = 6; // ruimte tussen de bovenkant van de bol en de datum
 
   const startYear = new Date(minTs).getFullYear(), endYear = new Date(maxTs).getFullYear();
@@ -785,23 +789,20 @@ document.getElementById('refTable').innerHTML =
   }
   html += `<div class="frise-track"></div>`;
 
+  // Un bâtonnet par produit, hauteur proportionnelle au nominal, alternativement au-dessus et au-dessous de la ligne
+  // (les lancements rapprochés ne se chevauchent pas) ; montant et date au bout du bâtonnet.
+  const barMax = 78, barMin = 12;
   sorted.forEach((p,i)=>{
     const leftPct = (tDate(p.emission)-minTs)/span*100;
-    const d = diamOf(p.notionnel);
-    const r = d/2;
+    const h = barMin + (barMax-barMin)*p.notionnel/notMax;
     const col = cssv(p.color.replace('var(','').replace(')',''));
-    const lane = i%2===0 ? 'up' : 'down';
-    const bubbleTop = lane==='up' ? laneUp : laneDown;
-    const tickTop = lane==='up' ? bubbleTop : trackTop;
-    const tickH = lane==='up' ? (trackTop-bubbleTop) : (bubbleTop-trackTop);
-    // Boven de bol in de bovenste rij, onder de bol in de onderste rij (nooit richting de lijn)
-    const dateTop = lane==='up' ? Math.max(12, bubbleTop - r - dateGap) : (bubbleTop + r + dateGap);
-    const dateCls = lane==='up' ? 'frise-date' : 'frise-date below';
+    const up = i%2===0;
     const dateTxt = new Date(p.emission).toLocaleDateString('nl-NL',{day:'2-digit',month:'short',year:'2-digit'});
-    const fs = Math.max(8, Math.min(11, d*0.15));
-    html += `<div class="frise-tick" style="left:${leftPct}%;top:${tickTop}px;height:${tickH}px"></div>`;
-    html += `<div class="frise-bubble" style="left:${leftPct}%;top:${bubbleTop}px;width:${d}px;height:${d}px;background:${col};font-size:${fs}px" title="${shortLabel(p)} — ${dateTxt} — ${p.notionnel.toLocaleString('nl-NL')} €">${bubbleTxt(p.notionnel)}</div>`;
-    html += `<div class="${dateCls}" style="left:${leftPct}%;top:${dateTop}px">${dateTxt}</div>`;
+    const tip = `${shortLabel(p)} — ${dateTxt} — ${p.notionnel.toLocaleString('nl-NL')} €`;
+    html += `<div class="frise-bar" style="left:${leftPct}%;top:${up ? trackTop-h : trackTop+2}px;height:${h}px;background:${col}" title="${tip}"></div>`;
+    html += up
+      ? `<div class="frise-lab" style="left:${leftPct}%;top:${trackTop-h-4}px">${dateTxt}<b>${bubbleTxt(p.notionnel)}</b></div>`
+      : `<div class="frise-lab below" style="left:${leftPct}%;top:${trackTop+2+h+3}px"><b>${bubbleTxt(p.notionnel)}</b>${dateTxt}</div>`;
   });
   friseEl.innerHTML = html;
   friseEl.insertAdjacentHTML('afterend', `<div class="frise-legend">`+
