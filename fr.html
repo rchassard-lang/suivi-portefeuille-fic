@@ -102,6 +102,7 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 .bz-track{position:relative;height:20px;border-radius:5px;border:1px solid var(--line)}
 .bz-b{position:absolute;top:-3px;width:2px;height:26px}
 .bz-b .tag{position:absolute;top:27px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;white-space:nowrap}
+.bz-bande{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--z-vert) 0 5px,#f3f9ee 5px 10px)}
 .bz-ref{position:absolute;top:-17px;bottom:-15px;width:0;border-left:1.5px dashed var(--ink2);opacity:.45;pointer-events:none}
 .bz-cur{position:absolute;top:-4px;width:2px;height:28px;background:var(--ink)}
 .bz-cur .dot{position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
@@ -294,6 +295,7 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
       <span><i style="background:var(--z-rouge)"></i>Sous la barrière capital : perte en capital</span>
       <span><i style="background:var(--z-orange)"></i>Entre les deux barrières : capital protégé, pas de coupon</span>
       <span><i style="background:var(--z-vert)"></i>Au-dessus de la barrière coupon : coupon</span>
+      <span><i style="background:repeating-linear-gradient(135deg,var(--z-vert) 0 3px,#f3f9ee 3px 6px)"></i>Bande de click : barrière dégressive, click à une date ultérieure</span>
     </div>
   </div>
 </div>
@@ -663,21 +665,30 @@ document.getElementById('perfStats').innerHTML = perfPeriods.map(p=>{
 const maxScale=160;
 document.getElementById('barrAll').innerHTML = P.map(p=>{
   const pos = v => Math.max(0,Math.min(v/maxScale*100,100));
-  const curPos=pos(p.niveauActuel), capPos=pos(p.barriereCapital), coupPos=pos(p.barriereCoupon), refPos=pos(100);
+  const curPos=pos(p.niveauActuel), capPos=pos(p.barriereCapital), refPos=pos(100);
   const lab=compactLabel(p);
-  // Trois zones nettes : rouge sous la barrière capital, orange entre les deux barrières, vert au-dessus de la barrière coupon
-  const zones=`linear-gradient(90deg,var(--z-rouge) 0 ${capPos}%,var(--z-orange) ${capPos}% ${coupPos}%,var(--z-vert) ${coupPos}% 100%)`;
+  // Seuils de coupon : pour un Click à barrière dégressive, la « bande de click » va de la barrière la plus basse à venir
+  // (ou du seuil de coupon final) à la barrière la plus haute ; au-dessus, le click a lieu dès la première date.
+  const futurs=(p.clicks||[]).filter(c=>c.d>p.dateRelevé).map(c=>c.n);
+  const seuils=futurs.length ? [...futurs, ...(p.bonusFinal?[p.bonusFinal.n]:[])] : [p.barriereCoupon];
+  const hautN=Math.max(...seuils), basN=Math.min(...seuils);
+  const hautPos=pos(hautN), basPos=pos(basN), bande=hautN>basN;
+  // Rouge sous la barrière capital, orange jusqu'au premier seuil de coupon, vert au-dessus
+  const zones=`linear-gradient(90deg,var(--z-rouge) 0 ${capPos}%,var(--z-orange) ${capPos}% ${basPos}%,var(--z-vert) ${basPos}% 100%)`;
+  const dansBande = bande && p.niveauActuel>=basN && p.niveauActuel<hautN;
   return `<div class="bz-row">
     <div class="bz-name">${lab[0]}<span>${lab[1]}</span></div>
     <div class="bz-track" style="background:${zones}">
+      ${bande?`<div class="bz-bande" style="left:${basPos}%;width:${hautPos-basPos}%"></div>`:''}
       <div class="bz-ref" style="left:${refPos}%"></div>
       <div class="bz-b" style="left:${capPos}%;background:var(--barrier)"><span class="tag" style="color:var(--barrier)">${p.barriereCapital}%</span></div>
-      <div class="bz-b" style="left:${coupPos}%;background:var(--coupon)"><span class="tag" style="color:var(--coupon)">${p.barriereCoupon}%</span></div>
+      ${bande?`<div class="bz-b" style="left:${basPos}%;background:var(--coupon);opacity:.75"><span class="tag" style="color:var(--coupon)">${String(basN).replace('.',',')}%</span></div>`:''}
+      <div class="bz-b" style="left:${hautPos}%;background:var(--coupon)"><span class="tag" style="color:var(--coupon)">${String(hautN).replace('.',',')}%</span></div>
       <div class="bz-cur" style="left:${curPos}%"><span class="dot"></span><span class="curlab">${p.niveauActuel.toFixed(1)}%</span></div>
     </div>
     <div class="bz-margins">
       <div style="color:var(--barrier)">${fmtMarge(p.distCapital)}</div>
-      <div style="color:var(--coupon)">${fmtMarge(p.distCoupon)}</div>
+      <div style="color:${dansBande?'var(--pos)':'var(--coupon)'}">${dansBande?scLabel(p.scenario):fmtMarge(p.distCoupon)}</div>
     </div>
   </div>`;
 }).join('')+`<div class="bz-foot"><div></div><div><span style="left:${100/maxScale*100}%">100% · niveau initial</span></div><div></div></div>`;
