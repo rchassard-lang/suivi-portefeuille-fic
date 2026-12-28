@@ -3,7 +3,7 @@
 // AJOUTER UN PRODUIT (aucune modification des pages HTML n'est nécessaire) :
 //  1. Une ligne dans REF : id (ISIN), nom (« Click … » ou « Digit … »), emetteur, sousjacent (ticker), indice, indiceShort, notionnel,
 //     emission, couponPct et clickYears (valeur potentielle = 100 + couponPct × clickYears, ou valeurPot fixé directement),
-//     barriereCoupon, barriereCapital, cible (date de la valeur potentielle), color (« #rrggbb » ou variable CSS existante).
+//     barriereCoupon, barriereCapital, cible (date de la valeur potentielle : échéance pour un Digit, PREMIÈRE DATE DE CLICK pour un Click), color (« #rrggbb » ou variable CSS existante).
 //     Deux produits de mêmes type, émetteur et indiceShort doivent être distingués par indiceShort (ex. « Europe US II »).
 //  2. Son descriptif dans REF_DETAIL_FR et dans REF_DETAIL_NL (en bas de ce fichier), rédigé à partir de la term sheet.
 //  3. Une première ligne OBS à la date d'émission : { date:"AAAA-MM-JJ", valos:{ "ISIN":{valo:100, perfIndice:0} } }.
@@ -32,9 +32,9 @@ const REF = [
   {id:"XS3266363558", nom:"Click BNPP Eurozone Sovereignty", emetteur:"BNP Paribas", sousjacent:"MSOVERNT", indice:"Morningstar Eurozone Sovereignty Selection Fixed Basket", indiceShort:"Eurozone Sovereignty", notionnel:950000, emission:"2026-03-04",
    couponPct:12, clickYears:5, barriereCoupon:100, barriereCapital:50, cible:"2031-03-25", color:"var(--bnp2)"},
   {id:"FR001401BVU9", nom:"Click SG Europe US", emetteur:"Société Générale", sousjacent:"SOUSEUD5", indice:"Solactive US Europe 40/60 Daily Weighted Select 5% AR", indiceShort:"Europe US", notionnel:1000000, emission:"2026-11-04",
-   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2036-11-25", color:"var(--sg)"},
+   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2031-11-12", color:"var(--sg)"},
   {id:"FR001401DNL1", nom:"Click SG Europe US II", emetteur:"Société Générale", sousjacent:"SOUSEUD5", indice:"Solactive US Europe 40/60 Daily Weighted Select 5% AR", indiceShort:"Europe US II", notionnel:500000, emission:"2026-12-28",
-   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2037-01-15", color:"var(--sg2)", nonCote:true, sansPerfIndice:true},
+   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2032-01-08", color:"var(--sg2)", nonCote:true, sansPerfIndice:true},
 ];
 const OBS = [
   { date:"2025-09-01", valos:{ "DE000UQ0MWF3":{valo:97.11, perfIndice:-1.94} } },
