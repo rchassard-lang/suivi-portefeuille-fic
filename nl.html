@@ -15,7 +15,7 @@
 :root{
   --ink:#0f1b2d; --ink2:#33475b; --muted:#6b7a8d; --line:#e2e8f0;
   --bg:#f6f8fb; --card:#ffffff;
-  --ubs:#1f6feb; --bnp:#00915a; --nat:#e8833a; --bnp2:#0a5c8a; --sg:#c8102e;
+  --ubs:#1f6feb; --bnp:#00915a; --nat:#e8833a; --bnp2:#0a5c8a; --sg:#c8102e; --sg2:#7b2d5e;
   --pos:#0a8f5b; --neg:#c0392b; --accent:#0f1b2d;
   --barrier:#c0392b; --safe:#0a8f5b; --coupon:#c9820a; --bench:#000000;
 }
@@ -286,7 +286,7 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 </div>
 <div class="card" style="margin-top:16px;border-left:4px solid var(--coupon)">
   <h2 style="color:var(--coupon)">Leeswijzer voor de Click-producten (Natixis Eurozone Leaders, BNPP Eurozone Sovereignty)</h2>
-  <p style="font-size:13px;line-height:1.55;color:var(--ink2);margin-top:8px">De potentiële waarde van <b>160%</b> en de weergegeven looptijd stemmen overeen met de <b>eerste clickdatum</b> (jaar 5): dat is het bedrag dat wordt vastgeklikt als de onderliggende waarde dan op of boven de Click-barrière staat. <b>Dit bedrag wordt niet op die datum uitbetaald</b>: het wordt gekapitaliseerd tegen <b>3% per jaar</b> en uitbetaald op de eindvervaldag van het product. Voorbeelden uit de term sheets: voor de Click Natixis wordt 160% vastgeklikt in februari 2031 <b>185,48%</b> uitbetaald in februari 2036; voor de Click BNPP wordt 160% vastgeklikt in maart 2031 <b>196,78%</b> uitbetaald in april 2038. De weergegeven multiple en jaarlijkse performance gelden dus tot de clickdatum; daarna bedraagt het rendement 3% per jaar tot de eindvervaldag. De Click SG wordt al op eindvervaldag weergegeven (177% op 25/11/2036).</p>
+  <p style="font-size:13px;line-height:1.55;color:var(--ink2);margin-top:8px">De potentiële waarde van <b>160%</b> en de weergegeven looptijd stemmen overeen met de <b>eerste clickdatum</b> (jaar 5): dat is het bedrag dat wordt vastgeklikt als de onderliggende waarde dan op of boven de Click-barrière staat. <b>Dit bedrag wordt niet op die datum uitbetaald</b>: het wordt gekapitaliseerd tegen <b>3% per jaar</b> en uitbetaald op de eindvervaldag van het product. Voorbeelden uit de term sheets: voor de Click Natixis wordt 160% vastgeklikt in februari 2031 <b>185,48%</b> uitbetaald in februari 2036; voor de Click BNPP wordt 160% vastgeklikt in maart 2031 <b>196,78%</b> uitbetaald in april 2038. De weergegeven multiple en jaarlijkse performance gelden dus tot de clickdatum; daarna bedraagt het rendement 3% per jaar tot de eindvervaldag. De twee Click SG-producten worden al op eindvervaldag weergegeven (177% op 25/11/2036 en op 15/01/2037).</p>
 </div>
 
 <footer id="foot"></footer>
@@ -379,6 +379,24 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
     <div class="hint" id="hintProd_FR001401BVU9">Productwaardering (%), onderliggende index en EURO STOXX 50 herbasis 100 sinds lancering</div>
     <div class="chartbox tall" style="height:460px"><canvas id="cProd_FR001401BVU9"></canvas></div>
     <div id="legendProd_FR001401BVU9"></div>
+  </div>
+</div>
+</div>
+
+<div class="tab-panel" data-panel="prod-FR001401DNL1">
+<div class="kpis" id="kpisProd_FR001401DNL1" style="margin-top:16px"></div>
+<div class="grid" style="margin-top:16px;grid-template-columns:1fr">
+  <div class="card">
+    <h2>Productbeschrijving</h2>
+    <div id="descProd_FR001401DNL1" class="descprod"></div>
+  </div>
+</div>
+<div class="grid" style="margin-top:16px;grid-template-columns:1fr">
+  <div class="card" style="max-width:1100px;width:100%;margin:0 auto">
+    <h2 id="titleProd_FR001401DNL1">Historiek product vs index en EURO STOXX 50</h2>
+    <div class="hint" id="hintProd_FR001401DNL1">Productwaardering (%), onderliggende index en EURO STOXX 50 herbasis 100 sinds lancering</div>
+    <div class="chartbox tall" style="height:460px"><canvas id="cProd_FR001401DNL1"></canvas></div>
+    <div id="legendProd_FR001401DNL1"></div>
   </div>
 </div>
 </div>
@@ -801,13 +819,24 @@ const REF_DETAIL = {
   "FR001401BVU9": {nomOfficiel:"Digit Click Bond", emetteurLegal:"SG Issuer (garant Société Générale)", ticker:"SOUSEUD5",
     indiceOfficiel:"Solactive US Europe 40/60 Daily Weighted Select 5% AR Index", maturite:"2036-11-25", barriereCapitalTxt:"70% (-30%), op vervaldag, tenzij click plaatsvond",
     clickTxt:"12/11/2031 daarna jaarlijks", clickBarriereTxt:"98% (-2%), jaar 5 tot 10", couponTxt:"77% (jaar 5), 84%, 90%, 96%, 100%, 105% (jaar 10), uitbetaald op vervaldag",
-    typeProduit:"Digit Click Bond — coupon vastgeklikt bij de eerste doorbreking van de barrière van 98%, uitbetaald op vervaldag; momenteel niet genoteerd, gewaardeerd a pari (ook in de marktwaarde en de totale performance)",
+    typeProduit:"Digit Click Bond — coupon vastgeklikt bij de eerste doorbreking van de barrière van 98%, uitbetaald op vervaldag",
     mecanisme:[
       "Op elke jaarlijkse waarderingsdatum van jaar 5 tot jaar 10 (12/11/2031 tot 12/11/2036), indien de onderliggende waarde voor het eerst <b>groter dan of gelijk is aan de <span style=\"color:var(--coupon)\">barrière van 98%</span></b> van haar beginniveau: de coupon van dat jaar is definitief verworven (<b>77%</b> in jaar 5, daarna 84%, 90%, 96%, 100% en <b>105%</b> in jaar 10). Hij wordt samen met het nominaal uitbetaald op de vervaldag van 25/11/2036: geen vervroegde terugbetaling.",
       "Werd een coupon verworven, dan wordt het kapitaal op de vervaldag aan 100% terugbetaald, ongeacht het eindniveau van de onderliggende waarde.",
       "Werd geen coupon verworven en is de onderliggende waarde op de vervaldag <b>groter dan of gelijk aan de <span style=\"color:var(--barrier)\">beschermingsbarrière (70%)</span></b>: terugbetaling van 100% van het nominaal, zonder coupon.",
       "Werd geen coupon verworven en is de onderliggende waarde op de vervaldag <b>lager dan <span style=\"color:var(--barrier)\">70%</span></b> van haar beginniveau: kapitaal terugbetaald naar rato van de daling van de onderliggende waarde (kapitaalverlies).",
-      "Beginniveau: 1 256,56 punten, gemiddelde van de slotkoersen op 21/10, 04/11 en 18/11/2026. Product zonder indicatieve prijs van Altitude tot op heden: gewaardeerd a pari (100%) in afwachting van de eerste notering."
+      "Beginniveau: 1 256,56 punten, gemiddelde van de slotkoersen op 21/10, 04/11 en 18/11/2026."
+    ]},
+  "FR001401DNL1": {nomOfficiel:"Digit Click Bond", emetteurLegal:"SG Issuer (garant Société Générale)", ticker:"SOUSEUD5",
+    indiceOfficiel:"Solactive US Europe 40/60 Daily Weighted Select 5% AR Index", maturite:"2037-01-15", barriereCapitalTxt:"70% (-30%), op vervaldag, tenzij click plaatsvond",
+    clickTxt:"08/01/2032 daarna jaarlijks", clickBarriereTxt:"98% (-2%), jaar 5 tot 10", couponTxt:"77% (jaar 5), 84%, 90%, 96%, 100%, 105% (jaar 10), uitbetaald op vervaldag",
+    typeProduit:"Digit Click Bond — coupon vastgeklikt bij de eerste doorbreking van de barrière van 98%, uitbetaald op vervaldag; momenteel niet genoteerd, gewaardeerd a pari (ook in de marktwaarde en de totale performance)",
+    mecanisme:[
+      "Op elke jaarlijkse waarderingsdatum van jaar 5 tot jaar 10 (08/01/2032 tot 08/01/2037), indien de onderliggende waarde voor het eerst <b>groter dan of gelijk is aan de <span style=\"color:var(--coupon)\">barrière van 98%</span></b> van haar beginniveau: de coupon van dat jaar is definitief verworven (<b>77%</b> in jaar 5, daarna 84%, 90%, 96%, 100% en <b>105%</b> in jaar 10). Hij wordt samen met het nominaal uitbetaald op de vervaldag van 15/01/2037: geen vervroegde terugbetaling.",
+      "Werd een coupon verworven, dan wordt het kapitaal op de vervaldag aan 100% terugbetaald, ongeacht het eindniveau van de onderliggende waarde.",
+      "Werd geen coupon verworven en is de onderliggende waarde op de vervaldag <b>groter dan of gelijk aan de <span style=\"color:var(--barrier)\">beschermingsbarrière (70%)</span></b>: terugbetaling van 100% van het nominaal, zonder coupon.",
+      "Werd geen coupon verworven en is de onderliggende waarde op de vervaldag <b>lager dan <span style=\"color:var(--barrier)\">70%</span></b> van haar beginniveau: kapitaal terugbetaald naar rato van de daling van de onderliggende waarde (kapitaalverlies).",
+      "Beginniveau: gemiddelde van de slotkoersen op 14/12/2026, 28/12/2026 en 08/01/2027, gekend na die laatste datum; tot dan wordt de performance van de onderliggende waarde op 0% weergegeven. Product zonder indicatieve prijs van Altitude tot op heden: gewaardeerd a pari (100%) in afwachting van de eerste notering."
     ]},
 };
 document.getElementById('refTable').innerHTML =
@@ -1033,7 +1062,7 @@ function renderProductTab(p){
     <div class="item"><span class="ln dashlong" style="--c:${cssv('--coupon')}"></span><span>Couponbarrière (${p.barriereCoupon}%)</span></div>
   </div>`;
 }
-['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9'].forEach(id=>renderProductTab(P.find(p=>p.id===id)));
+['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9','FR001401DNL1'].forEach(id=>renderProductTab(P.find(p=>p.id===id)));
 
 function indiceSeriesFor(p){
   return allDates.map(d=>{
@@ -1187,7 +1216,7 @@ document.querySelectorAll('#periodNav .period-btn').forEach(btn=>{
   });
 });
 const prodSelect = document.getElementById('prodSelect'), prodNav = document.getElementById('prodNav');
-['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9'].forEach(id=>{ const p=P.find(x=>x.id===id); const o=document.createElement('option'); o.value=id; o.textContent=shortLabel(p)+'  ·  '+id; prodSelect.appendChild(o); });
+['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9','FR001401DNL1'].forEach(id=>{ const p=P.find(x=>x.id===id); const o=document.createElement('option'); o.value=id; o.textContent=shortLabel(p)+'  ·  '+id; prodSelect.appendChild(o); });
 function showPanel(panel){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   panel.classList.add('active');

@@ -15,7 +15,7 @@
 :root{
   --ink:#0f1b2d; --ink2:#33475b; --muted:#6b7a8d; --line:#e2e8f0;
   --bg:#f6f8fb; --card:#ffffff;
-  --ubs:#1f6feb; --bnp:#00915a; --nat:#e8833a; --bnp2:#0a5c8a; --sg:#c8102e;
+  --ubs:#1f6feb; --bnp:#00915a; --nat:#e8833a; --bnp2:#0a5c8a; --sg:#c8102e; --sg2:#7b2d5e;
   --pos:#0a8f5b; --neg:#c0392b; --accent:#0f1b2d;
   --barrier:#c0392b; --safe:#0a8f5b; --coupon:#c9820a; --bench:#000000;
 }
@@ -286,7 +286,7 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 </div>
 <div class="card" style="margin-top:16px;border-left:4px solid var(--coupon)">
   <h2 style="color:var(--coupon)">Lecture pour les produits Click (Natixis Eurozone Leaders, BNPP Eurozone Sovereignty)</h2>
-  <p style="font-size:13px;line-height:1.55;color:var(--ink2);margin-top:8px">La valeur potentielle de <b>160%</b> et la durée affichées correspondent à la <b>première date de click</b> (année 5) : c'est le montant acté si le sous-jacent est alors au niveau de la barrière Click ou au-dessus. <b>Ce montant n'est pas versé à cette date</b> : il est capitalisé à <b>3% par an</b> et payé à l'échéance du produit. Exemples tirés des term sheets : pour le Click Natixis, 160% actés en février 2031 deviennent <b>185,48%</b> payés en février 2036 ; pour le Click BNPP, 160% actés en mars 2031 deviennent <b>196,78%</b> payés en avril 2038. Le multiple et la performance annuelle affichés se lisent donc jusqu'à la date de click ; au-delà, le rendement est de 3% par an jusqu'à l'échéance. Le Click SG est, lui, déjà présenté à son échéance (177% au 25/11/2036).</p>
+  <p style="font-size:13px;line-height:1.55;color:var(--ink2);margin-top:8px">La valeur potentielle de <b>160%</b> et la durée affichées correspondent à la <b>première date de click</b> (année 5) : c'est le montant acté si le sous-jacent est alors au niveau de la barrière Click ou au-dessus. <b>Ce montant n'est pas versé à cette date</b> : il est capitalisé à <b>3% par an</b> et payé à l'échéance du produit. Exemples tirés des term sheets : pour le Click Natixis, 160% actés en février 2031 deviennent <b>185,48%</b> payés en février 2036 ; pour le Click BNPP, 160% actés en mars 2031 deviennent <b>196,78%</b> payés en avril 2038. Le multiple et la performance annuelle affichés se lisent donc jusqu'à la date de click ; au-delà, le rendement est de 3% par an jusqu'à l'échéance. Les deux Click SG sont, eux, déjà présentés à leur échéance (177% au 25/11/2036 et au 15/01/2037).</p>
 </div>
 
 <footer id="foot"></footer>
@@ -379,6 +379,24 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
     <div class="hint" id="hintProd_FR001401BVU9">Valo produit (%), indice sous-jacent et EURO STOXX 50 rebasés à 100 depuis le lancement</div>
     <div class="chartbox tall" style="height:460px"><canvas id="cProd_FR001401BVU9"></canvas></div>
     <div id="legendProd_FR001401BVU9"></div>
+  </div>
+</div>
+</div>
+
+<div class="tab-panel" data-panel="prod-FR001401DNL1">
+<div class="kpis" id="kpisProd_FR001401DNL1" style="margin-top:16px"></div>
+<div class="grid" style="margin-top:16px;grid-template-columns:1fr">
+  <div class="card">
+    <h2>Descriptif du produit</h2>
+    <div id="descProd_FR001401DNL1" class="descprod"></div>
+  </div>
+</div>
+<div class="grid" style="margin-top:16px;grid-template-columns:1fr">
+  <div class="card" style="max-width:1100px;width:100%;margin:0 auto">
+    <h2 id="titleProd_FR001401DNL1">Historique produit vs indice et EURO STOXX 50</h2>
+    <div class="hint" id="hintProd_FR001401DNL1">Valo produit (%), indice sous-jacent et EURO STOXX 50 rebasés à 100 depuis le lancement</div>
+    <div class="chartbox tall" style="height:460px"><canvas id="cProd_FR001401DNL1"></canvas></div>
+    <div id="legendProd_FR001401DNL1"></div>
   </div>
 </div>
 </div>
@@ -801,13 +819,24 @@ const REF_DETAIL = {
   "FR001401BVU9": {nomOfficiel:"Digit Click Bond", emetteurLegal:"SG Issuer (Gar. Société Générale)", ticker:"SOUSEUD5",
     indiceOfficiel:"Solactive US Europe 40/60 Daily Weighted Select 5% AR Index", maturite:"2036-11-25", barriereCapitalTxt:"70% (-30%), à maturité, sauf click intervenu",
     clickTxt:"12/11/2031 puis annuellement", clickBarriereTxt:"98% (-2%), années 5 à 10", couponTxt:"77% (année 5), 84%, 90%, 96%, 100%, 105% (année 10), versé à l'échéance",
-    typeProduit:"Digit Click Bond — coupon acté au premier franchissement de la barrière de 98%, versé à l'échéance ; non coté à ce jour, valorisé au pair (y compris dans la valeur de marché et la performance globale)",
+    typeProduit:"Digit Click Bond — coupon acté au premier franchissement de la barrière de 98%, versé à l'échéance",
     mecanisme:[
       "À chaque date d'évaluation annuelle de l'année 5 à l'année 10 (12/11/2031 à 12/11/2036), si le sous-jacent est pour la première fois <b>supérieur ou égal à la <span style=\"color:var(--coupon)\">barrière de 98%</span></b> de son niveau initial : le coupon de l'année est définitivement acquis (<b>77%</b> en année 5, puis 84%, 90%, 96%, 100% et <b>105%</b> en année 10). Il est versé avec le nominal à l'échéance du 25/11/2036 : pas de remboursement anticipé.",
       "Si un coupon a été acquis, le capital est remboursé à 100% à l'échéance, quel que soit le niveau final du sous-jacent.",
       "Si aucun coupon n'a été acquis et qu'à l'échéance le sous-jacent est <b>supérieur ou égal à la <span style=\"color:var(--barrier)\">barrière de protection (70%)</span></b> : remboursement de 100% du nominal, sans coupon.",
       "Si aucun coupon n'a été acquis et qu'à l'échéance le sous-jacent est <b>inférieur à <span style=\"color:var(--barrier)\">70%</span></b> de son niveau initial : capital remboursé à due proportion de la baisse du sous-jacent (perte en capital).",
-      "Niveau initial : 1 256,56 points, moyenne des clôtures des 21/10, 04/11 et 18/11/2026. Produit sans prix indicatif Altitude à ce jour : valorisé au pair (100%) en attendant la première cotation."
+      "Niveau initial : 1 256,56 points, moyenne des clôtures des 21/10, 04/11 et 18/11/2026."
+    ]},
+  "FR001401DNL1": {nomOfficiel:"Digit Click Bond", emetteurLegal:"SG Issuer (Gar. Société Générale)", ticker:"SOUSEUD5",
+    indiceOfficiel:"Solactive US Europe 40/60 Daily Weighted Select 5% AR Index", maturite:"2037-01-15", barriereCapitalTxt:"70% (-30%), à maturité, sauf click intervenu",
+    clickTxt:"08/01/2032 puis annuellement", clickBarriereTxt:"98% (-2%), années 5 à 10", couponTxt:"77% (année 5), 84%, 90%, 96%, 100%, 105% (année 10), versé à l'échéance",
+    typeProduit:"Digit Click Bond — coupon acté au premier franchissement de la barrière de 98%, versé à l'échéance ; non coté à ce jour, valorisé au pair (y compris dans la valeur de marché et la performance globale)",
+    mecanisme:[
+      "À chaque date d'évaluation annuelle de l'année 5 à l'année 10 (08/01/2032 à 08/01/2037), si le sous-jacent est pour la première fois <b>supérieur ou égal à la <span style=\"color:var(--coupon)\">barrière de 98%</span></b> de son niveau initial : le coupon de l'année est définitivement acquis (<b>77%</b> en année 5, puis 84%, 90%, 96%, 100% et <b>105%</b> en année 10). Il est versé avec le nominal à l'échéance du 15/01/2037 : pas de remboursement anticipé.",
+      "Si un coupon a été acquis, le capital est remboursé à 100% à l'échéance, quel que soit le niveau final du sous-jacent.",
+      "Si aucun coupon n'a été acquis et qu'à l'échéance le sous-jacent est <b>supérieur ou égal à la <span style=\"color:var(--barrier)\">barrière de protection (70%)</span></b> : remboursement de 100% du nominal, sans coupon.",
+      "Si aucun coupon n'a été acquis et qu'à l'échéance le sous-jacent est <b>inférieur à <span style=\"color:var(--barrier)\">70%</span></b> de son niveau initial : capital remboursé à due proportion de la baisse du sous-jacent (perte en capital).",
+      "Niveau initial : moyenne des clôtures des 14/12/2026, 28/12/2026 et 08/01/2027, connue après cette dernière date ; d'ici là, la performance du sous-jacent est affichée à 0%. Produit sans prix indicatif Altitude à ce jour : valorisé au pair (100%) en attendant la première cotation."
     ]},
 };
 document.getElementById('refTable').innerHTML =
@@ -1035,7 +1064,7 @@ function renderProductTab(p){
     <div class="item"><span class="ln dashlong" style="--c:${cssv('--coupon')}"></span><span>Barrière coupon (${p.barriereCoupon}%)</span></div>
   </div>`;
 }
-['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9'].forEach(id=>renderProductTab(P.find(p=>p.id===id)));
+['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9','FR001401DNL1'].forEach(id=>renderProductTab(P.find(p=>p.id===id)));
 
 function indiceSeriesFor(p){
   return allDates.map(d=>{
@@ -1189,7 +1218,7 @@ document.querySelectorAll('#periodNav .period-btn').forEach(btn=>{
   });
 });
 const prodSelect = document.getElementById('prodSelect'), prodNav = document.getElementById('prodNav');
-['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9'].forEach(id=>{ const p=P.find(x=>x.id===id); const o=document.createElement('option'); o.value=id; o.textContent=shortLabel(p)+'  ·  '+id; prodSelect.appendChild(o); });
+['DE000UQ0MWF3','XS3080432829','FR0014015IH0','XS3266363558','FR001401BVU9','FR001401DNL1'].forEach(id=>{ const p=P.find(x=>x.id===id); const o=document.createElement('option'); o.value=id; o.textContent=shortLabel(p)+'  ·  '+id; prodSelect.appendChild(o); });
 function showPanel(panel){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   panel.classList.add('active');

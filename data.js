@@ -19,6 +19,8 @@ const REF = [
    couponPct:12, clickYears:5, barriereCoupon:100, barriereCapital:50, cible:"2031-03-25", color:"var(--bnp2)"},
   {id:"FR001401BVU9", nom:"Click SG Europe US", emetteur:"Société Générale", sousjacent:"SOUSEUD5", indice:"Solactive US Europe 40/60 Daily Weighted Select 5% AR", indiceShort:"Europe US", notionnel:1000000, emission:"2026-11-04",
    couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2036-11-25", color:"var(--sg)"},
+  {id:"FR001401DNL1", nom:"Click SG Europe US II", emetteur:"Société Générale", sousjacent:"SOUSEUD5", indice:"Solactive US Europe 40/60 Daily Weighted Select 5% AR", indiceShort:"Europe US II", notionnel:500000, emission:"2026-12-28",
+   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2037-01-15", color:"var(--sg2)", nonCote:true},
 ];
 const OBS = [
   { date:"2025-09-01", valos:{ "DE000UQ0MWF3":{valo:97.11, perfIndice:-1.94} } },
@@ -334,7 +336,8 @@ const OBS = [
   { date:"2026-12-22", valos:{ "FR0014015IH0":{valo:80.87, perfIndice:-4.7}, "XS3266363558":{valo:89.29, perfIndice:3.35}, "DE000UQ0MWF3":{valo:105.74, perfIndice:31.47}, "XS3080432829":{valo:105.09, perfIndice:9.32} } },
   { date:"2026-12-23", valos:{ "XS3266363558":{valo:89.02, perfIndice:4.71}, "DE000UQ0MWF3":{valo:106.86, perfIndice:33.31}, "XS3080432829":{valo:105.14, perfIndice:11.05} } },
   { date:"2026-12-24", valos:{ "FR0014015IH0":{valo:82.51, perfIndice:-3.93}, "DE000UQ0MWF3":{valo:106.97, perfIndice:34.98} } },
-  { date:"2026-12-25", valos:{ "XS3266363558":{valo:90.08, perfIndice:5.7}, "XS3080432829":{valo:106.26, perfIndice:11.87} } }
+  { date:"2026-12-25", valos:{ "XS3266363558":{valo:90.08, perfIndice:5.7}, "XS3080432829":{valo:106.26, perfIndice:11.87} } },
+  { date:"2026-12-28", valos:{ "FR001401DNL1":{valo:100, perfIndice:0} } }
 ];
 // Référence de marché EURO STOXX 50 (SX5E / ^STOXX50E) — clôtures quotidiennes, source Yahoo Finance.
 // N'est pas un sous-jacent des produits du FIC : affiché à titre de comparaison (indice prix SX5E, hors dividendes, sans décrément).
