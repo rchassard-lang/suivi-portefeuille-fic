@@ -99,9 +99,10 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
 .margin-val{font-weight:800}
 table.pot{width:auto;min-width:560px;border-collapse:collapse;font-size:13px;margin-top:6px}
-table.pot th,table.pot td{text-align:right;padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.pot th,table.pot td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 table.pot th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
-table.pot td:first-child,table.pot th:first-child{text-align:left;white-space:normal}
+table.pot td:first-child,table.pot th:first-child{text-align:left;white-space:nowrap}
+table.pot th{white-space:normal;vertical-align:bottom}
 table.pot tr:last-child td{border-bottom:none;font-weight:800;border-top:2px solid var(--ink)}
 .prodlink{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .prodlink:hover{color:var(--ink);text-decoration-color:var(--ink2)}
@@ -683,7 +684,7 @@ new Chart(document.getElementById('cPot'),{type:'bar',data:{labels:P.map(p=>comp
   }]});
 document.getElementById('potTable').innerHTML =
   `<tr><th>Product</th><th>Huidige waarde</th><th>Potentiële waarde</th><th>Potentiële multiple</th><th>Potentiële looptijd</th><th>Pot. perf/jaar<br><span class="tagname">actuarieel · additief</span></th></tr>`+
-  P.map(p=>`<tr><td><a class="prodlink" href="#" onclick="goProd('${p.id}');return false" title="Bekijk de productfiche">${typeLabel(p)} ${emetteurAbbrev(p)}</a><br>${p.indiceShort}<br><span class="tagname">${p.clickYears} jaar · ${p.couponPct}%/jaar</span></td>
+  P.map(p=>`<tr><td><a class="prodlink" href="#" onclick="goProd('${p.id}');return false" title="Bekijk de productfiche">${typeLabel(p)} ${emetteurAbbrev(p)}</a> ${p.indiceShort}</td>
     <td>${p.valo.toFixed(1)}%</td>
     <td>${p.valeurPot.toFixed(0)}%</td>
     <td>x${p.multiple.toFixed(2).replace('.',',')}</td>
