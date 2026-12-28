@@ -276,7 +276,7 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 <div class="grid g2" style="margin-top:16px;gap:40px">
   <div class="card fillh">
     <h2>Potentiële waarde (coupon geactiveerd)</h2>
-    <div class="hint">Waarde bij click, scenario met index bevroren op vandaag</div>
+    <div class="hint">Waarde bij click, scenario met index bevroren op vandaag · pijl: potentiële multiple en resterende looptijd</div>
     <div class="chartbox tall"><canvas id="cPot"></canvas></div>
   </div>
   <div class="card">
@@ -707,7 +707,35 @@ new Chart(document.getElementById('cPot'),{type:'bar',data:{labels:P.map(p=>comp
   options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:10}},
     datalabels:{display:true,inside:true,color:'#fff',font:{weight:'700',size:11},formatter:v=>v.toFixed(0)+"%"},
     tooltip:{callbacks:{title:items=>items.length?prodLabel(P[items[0].dataIndex]):'',label:c=>c.dataset.label+": "+c.raw.toFixed(1)+"%"}}},
-    scales:{y:{ticks:{callback:v=>v+"%"},grid:{color:cssv('--line')}},x:{grid:{display:false},ticks:{font:{size:10},maxRotation:0,minRotation:0,autoSkip:false}}}}});
+    scales:{y:{suggestedMax:Math.max(...P.map(p=>p.valeurPot))*1.2,ticks:{callback:v=>v+"%"},grid:{color:cssv('--line')}},x:{grid:{display:false},ticks:{font:{size:10},maxRotation:0,minRotation:0,autoSkip:false}}}},
+  plugins:[{
+    // Effet multiplicateur : flèche du bâton gris (valo actuelle) vers le bâton bleu (valeur potentielle), avec le multiple et la durée résiduelle
+    id:'potMultiple',
+    afterDatasetsDraw(chart){
+      const ctx=chart.ctx, g=chart.getDatasetMeta(0).data, b=chart.getDatasetMeta(1).data;
+      const ink=cssv('--ink2'), blue=cssv('--ubs'), muted=cssv('--muted');
+      ctx.save();
+      P.forEach((p,i)=>{
+        if(!g[i]||!b[i]) return;
+        const xg=g[i].x, yg=g[i].y, xb=b[i].x, yb=b[i].y;
+        const mult='×'+p.multiple.toFixed(2).replace('.',','), yrs=p.dureeRes.toFixed(1).replace('.',',')+' jaar';
+        ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+        ctx.font='700 13px Inter, Segoe UI, system-ui, sans-serif'; ctx.fillStyle=blue;
+        ctx.fillText(mult, xb, yb-19);
+        const wm=ctx.measureText(mult).width;
+        ctx.font='600 10px Inter, Segoe UI, system-ui, sans-serif'; ctx.fillStyle=muted;
+        ctx.fillText(yrs, xb, yb-7);
+        const wy=ctx.measureText(yrs).width;
+        // Flèche courbe : part du sommet du bâton gris, monte puis vient pointer sur le multiple
+        const xe=xb-Math.max(wm,wy)/2-6, ye=yb-23, ys=yg-5;
+        if(xe-xg<6 || ys-ye<8) return;
+        ctx.strokeStyle=ink; ctx.fillStyle=ink; ctx.lineWidth=1.6; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(xg,ys); ctx.quadraticCurveTo(xg,ye,xe-5,ye); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xe,ye); ctx.lineTo(xe-7,ye-4); ctx.lineTo(xe-7,ye+4); ctx.closePath(); ctx.fill();
+      });
+      ctx.restore();
+    }
+  }]});
 document.getElementById('potTable').innerHTML =
   `<tr><th>Product</th><th>Huidige waarde</th><th>Potentiële waarde</th><th>Potentiële multiple</th><th>Potentiële looptijd</th><th>Pot. perf/jaar<br><span class="tagname">actuarieel · additief</span></th></tr>`+
   P.map(p=>`<tr><td><a class="prodlink" href="#" onclick="goProd('${p.id}');return false" title="Bekijk de productfiche">${typeLabel(p)} ${emetteurAbbrev(p)}</a><br>${p.indiceShort}<br><span class="tagname">${p.clickYears} jaar · ${p.couponPct}%/jaar</span></td>
