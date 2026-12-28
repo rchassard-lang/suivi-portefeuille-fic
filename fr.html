@@ -117,8 +117,8 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 .bar-legend span{display:inline-flex;align-items:center;gap:5px}
 .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
 .margin-val{font-weight:800}
-table.pot{width:auto;min-width:560px;border-collapse:collapse;font-size:13px;margin-top:6px}
-table.pot th,table.pot td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.pot{width:100%;min-width:560px;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.pot th,table.pot td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 table.pot th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
 table.pot td:first-child,table.pot th:first-child{text-align:left;white-space:nowrap}
 table.pot th{white-space:normal;vertical-align:bottom}
@@ -182,7 +182,8 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 .disclaimer li{margin:5px 0}
 .disclaimer b{color:var(--ink)}
 .disclaimer .footnote{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);font-style:italic}
-@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}}
+.g2.potgrid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.g2,.g3,.g2.potgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -298,10 +299,10 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 </div>
 
 <div class="section-title">Valeur Potentielle</div>
-<div class="grid g2" style="margin-top:16px;gap:40px">
+<div class="grid g2 potgrid" style="margin-top:16px;gap:32px">
   <div class="card fillh">
-    <h2>Valeur potentielle (coupon enclenché)</h2>
-    <div class="hint">Valeur au click, scénario indice figé à aujourd'hui · flèche : multiple potentiel et durée résiduelle</div>
+    <h2>Valeur potentielle (sous-jacent figé)</h2>
+    <div class="hint">Valeur de remboursement si le sous-jacent reste à son niveau actuel · flèche : multiple et durée jusqu'à la date associée</div>
     <div class="chartbox tall"><canvas id="cPot"></canvas></div>
   </div>
   <div class="card">
@@ -311,7 +312,7 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
 </div>
 <div class="card" style="margin-top:16px;border-left:4px solid var(--coupon)">
   <h2 style="color:var(--coupon)">Lecture pour les produits Click (Natixis, BNPP et les deux SG)</h2>
-  <p style="font-size:13px;line-height:1.55;color:var(--ink2);margin-top:8px">Pour les <b>Click Natixis et BNPP</b>, la <b>durée affichée</b> est le nombre d'années restant jusqu'à la <b>première date de click</b> (année 5), et la <b>valeur potentielle de 160%</b> est la valeur clickée à cette date, si le sous-jacent est alors au niveau de la barrière Click ou au-dessus, <b>avant la capitalisation à 3% par an</b>. Ce montant n'est pas versé au click : il est capitalisé à 3% par an et payé à l'échéance. D'après les term sheets, 160% clickés en février 2031 deviennent <b>185,48%</b> payés en février 2036 pour le Natixis, et 160% clickés en mars 2031 deviennent <b>196,78%</b> payés en avril 2038 pour le BNPP. Pour ces deux produits, le multiple et la performance annuelle se lisent donc jusqu'à la date de click, et non jusqu'à l'encaissement. Les <b>deux Click SG</b> sont présentés <b>à l'échéance</b> (10 ans) : leur coupon clické (177% avec un click dès l'année 5) est payé à l'échéance <b>sans capitalisation</b>. La date du click ne change pas la date de paiement, seulement le montant du coupon (77% en année 5, jusqu'à 105% en année 10).</p>
+  <p style="font-size:13px;line-height:1.55;color:var(--ink2);margin-top:8px">Pour les <b>Click Natixis et BNPP</b>, la <b>durée affichée</b> est le nombre d'années restant jusqu'à la <b>première date de click</b> (année 5), et la <b>valeur potentielle de 160%</b> est la valeur clickée à cette date, si le sous-jacent est alors au niveau de la barrière Click ou au-dessus, <b>avant la capitalisation à 3% par an</b>. Ce montant n'est pas versé au click : il est capitalisé à 3% par an et payé à l'échéance. D'après les term sheets, 160% clickés en février 2031 deviennent <b>185,48%</b> payés en février 2036 pour le Natixis, et 160% clickés en mars 2031 deviennent <b>196,78%</b> payés en avril 2038 pour le BNPP. Pour ces deux produits, le multiple et la performance annuelle se lisent donc jusqu'à la date de click, et non jusqu'à l'encaissement. Les <b>deux Click SG</b> sont présentés <b>à l'échéance</b> (10 ans) : leur coupon clické (177% avec un click dès l'année 5) est payé à l'échéance <b>sans capitalisation</b>. La date du click ne change pas la date de paiement, seulement le montant du coupon (77% en année 5, jusqu'à 105% en année 10). <b>Scénario retenu partout sur cette page :</b> le sous-jacent reste à son niveau actuel. Un Click sous sa barrière de l'année 5 peut donc clicker plus tard, quand sa barrière dégressive passe sous ce niveau (colonne « Scénario » du tableau) ; un produit entre ses deux barrières rembourse 100% à l'échéance.</p>
 </div>
 
 <footer id="foot"></footer>
@@ -383,17 +384,34 @@ function latestFor(id){
   return null;
 }
 const lastDate = OBS[OBS.length-1].date;
+// Scénario « sous-jacent figé à son niveau actuel » : valeur de remboursement et date associée, selon la zone où se trouve le sous-jacent.
+//  - au-dessus de la barrière coupon (ou d'une barrière Click à venir) : coupon / valeur clickée ;
+//  - entre barrière capital et barrière coupon : 100% à l'échéance ; sous la barrière capital : niveau du sous-jacent à l'échéance.
+function scenarioFige(r, L, dateRef){
+  const ech = r.echeance || r.cible;
+  if(r.clicks){
+    const c = r.clicks.find(c=>c.d>dateRef && L>=c.n);
+    if(c) return {type:'click', annee:c.a, valeur:c.v, date:r.clickPayeEcheance?ech:c.d, dateClick:c.d};
+    if(r.bonusFinal && L>=r.bonusFinal.n) return {type:'bonus', valeur:r.bonusFinal.v, date:ech};
+  } else if(L>=r.barriereCoupon){
+    return {type:'coupon', valeur:r.valeurPot ?? (100 + r.couponPct*r.clickYears), date:r.cible};
+  }
+  if(L>=r.barriereCapital) return {type:'capital', valeur:100, date:ech};
+  return {type:'perte', valeur:L, date:ech};
+}
+const scLabel = s => s.type==='click' ? 'Click an '+s.annee : s.type==='coupon' ? 'Coupon au terme' : s.type==='bonus' ? 'Coupon final au terme' : s.type==='capital' ? '100% au terme' : 'Perte en capital';
 const P = REF.map(r=>{
   const o = latestFor(r.id);
   const mv = r.notionnel * o.valo/100;
   const niveauActuel = 100*(1+o.perfIndice/100);
   const distCoupon = (niveauActuel - r.barriereCoupon)/niveauActuel*100;
   const distCapital = (niveauActuel - r.barriereCapital)/niveauActuel*100;
-  const valeurPot = r.valeurPot ?? (100 + r.couponPct*r.clickYears); // valeurPot peut être fixé directement dans REF
-  const dureeRes = (new Date(r.cible)-new Date(o.date))/(1000*3600*24*365.25);
+  const scenario = scenarioFige(r, niveauActuel, o.date);
+  const valeurPot = scenario.valeur;
+  const dureeRes = (new Date(scenario.date)-new Date(o.date))/(1000*3600*24*365.25);
   const multiple = valeurPot/o.valo;
   const perfAn = (multiple-1)/dureeRes;
-  return {...r, valo:o.valo, perfIndice:o.perfIndice, dateRelevé:o.date, mv, niveauActuel, distCoupon, distCapital, valeurPot, dureeRes, multiple, perfAn, rating:RATINGS[r.emetteur]||''};
+  return {...r, cible:scenario.date, scenario, valo:o.valo, perfIndice:o.perfIndice, dateRelevé:o.date, mv, niveauActuel, distCoupon, distCapital, valeurPot, dureeRes, multiple, perfAn, rating:RATINGS[r.emetteur]||''};
 });
 const fmtMarge = d => d>=0 ? '−'+d.toFixed(1)+'%' : '+'+(-d).toFixed(1)+'% à regagner';
 const totalNom = P.reduce((s,p)=>s+p.notionnel,0);
@@ -426,7 +444,7 @@ const KGROUPS = [
     {l:'Notionnel investi', s:P.length+' produits', v:fmtEur(totalNom)},
     {l:'Valeur de marché', s:(COTES.length<P.length?'dont SG au pair (non coté)':''), v:fmtEur(totalMv)},
     {l:'Performance globale', s:'vs nominal', v:pct1(portRet), cls:portRet>=0?'pos':'neg'}]},
-  {h:'Potentiel', sub:'Scénario : chaque produit enclenche son coupon à la première date possible', rows:[
+  {h:'Potentiel', sub:'Scénario : chaque sous-jacent reste à son niveau actuel', rows:[
     {l:'Valeur potentielle', s:(potEur/totalNom*100).toFixed(0)+'% du nominal', v:fmtEur(potEur)},
     {l:'Multiple potentiel', s:'vs valeur de marché', v:'x'+(potEur/totalMv).toFixed(2).replace('.',',')},
     {l:'TRI potentiel', s:'actuariel, annualisé · additif '+pct1((potEur/totalMv-1)/horizEq*100), v:pct1(triPot*100), cls:triPot>=0?'pos':'neg'}]},
@@ -701,11 +719,11 @@ new Chart(document.getElementById('cPot'),{type:'bar',data:{labels:P.map(p=>comp
     }
   }]});
 document.getElementById('potTable').innerHTML =
-  `<tr><th>Produit</th><th>Valeur actuelle</th><th>Valeur potentielle</th><th>Multiple potentiel</th><th>Durée potentielle</th><th>Perf/an potentielle<br><span class="tagname">actuarielle · additive</span></th></tr>`+
+  `<tr><th>Produit</th><th style="text-align:left">Scénario</th><th>Valeur actuelle</th><th>Valeur potentielle</th><th>Durée potentielle</th><th>Perf/an potentielle<br><span class="tagname">actuarielle · additive</span></th></tr>`+
   P.map(p=>`<tr><td><a class="prodlink" href="#" onclick="goProd('${p.id}');return false" title="Voir la fiche du produit">${typeLabel(p)} ${emetteurAbbrev(p)}</a> ${p.indiceShort}</td>
+    <td style="text-align:left;color:var(--ink2)">${scLabel(p.scenario)}</td>
     <td>${p.valo.toFixed(1)}%</td>
     <td>${p.valeurPot.toFixed(0)}%</td>
-    <td>x${p.multiple.toFixed(2).replace('.',',')}</td>
     <td>${p.dureeRes.toFixed(1).replace('.',',')} ans</td>
     <td class="pos">${pct1((Math.pow(p.multiple,1/p.dureeRes)-1)*100)}<br><span class="tagname">${pct1(p.perfAn*100)} additive</span></td></tr>`).join('')+
   (function(){
@@ -714,10 +732,9 @@ document.getElementById('potTable').innerHTML =
     const multP=potP/actP;
     const durP=horizEq; // même horizon que le bandeau : multiple^(1/horizon) - 1 = TRI
     const perfP=(multP-1)/durP;
-    return `<tr><td>Portefeuille (pondéré nominal)</td>
+    return `<tr><td>Portefeuille (pondéré nominal)</td><td></td>
       <td>${actP.toFixed(1)}%</td>
       <td>${potP.toFixed(0)}%</td>
-      <td>x${multP.toFixed(2).replace('.',',')}</td>
       <td>${durP.toFixed(1).replace('.',',')} ans</td>
       <td class="pos">${pct1(triPot*100)}<br><span class="tagname">${pct1(perfP*100)} additive</span></td></tr>`;
   })();
@@ -1129,7 +1146,7 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
   });
 });
 document.getElementById('foot').textContent =
-  "Valeur potentielle = valeur au click, coupon enclenché, scénario indice figé à aujourd'hui (UBS/BNP Titans au terme 9 ans → 100%+9×12% ; Natixis 1er click 5 ans → 100%+5×12% ; BNP MSOVERNT 1er click 5 ans → 100%+5×12%, estimation simplifiée qui ne modélise pas le mécanisme réel de switch-to-bond post-click à 3% p.a. capitalisé). Distance barrière = baisse que l'indice peut absorber avant de casser la barrière de protection ou de coupon (UBS 80% / BNP Titans 86% / Natixis 100% en année 5 (80% en année 9) / BNP MSOVERNT 100% en année 5, dégressive ensuite). Données à mettre à jour dans le bloc en tête de fichier à chaque relevé. Click SG Europe US et Europe US II : coupon de 77% acquis au 1er click (année 5, barrière 98%) → 177% versés à l'échéance (25/11/2036 et 15/01/2037), sans capitalisation.";
+  "Valeur potentielle = valeur de remboursement dans le scénario où chaque sous-jacent reste à son niveau actuel : coupon ou valeur clickée (avant capitalisation) si le sous-jacent est au-dessus de la barrière coupon ou d'une barrière Click à venir ; 100% à l'échéance s'il est entre la barrière capital et la barrière coupon ; niveau du sous-jacent à l'échéance s'il est sous la barrière capital. La durée est celle qui sépare le dernier relevé de la date associée (date de click ou échéance). Distance barrière = baisse que l'indice peut absorber avant de casser la barrière de protection ou de coupon (UBS 80% / BNP Titans 86% / Natixis 100% en année 5 (80% en année 9) / BNP MSOVERNT 100% en année 5, dégressive ensuite). Données à mettre à jour dans le bloc en tête de fichier à chaque relevé. Click SG Europe US et Europe US II : coupon de 77% acquis au 1er click (année 5, barrière 98%) → 177% versés à l'échéance (25/11/2036 et 15/01/2037), sans capitalisation.";
 </script>
 </body>
 </html>

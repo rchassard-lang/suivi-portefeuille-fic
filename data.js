@@ -5,6 +5,10 @@
 //     emission, couponPct et clickYears (valeur potentielle = 100 + couponPct × clickYears, ou valeurPot fixé directement),
 //     barriereCoupon, barriereCapital, cible (date de la valeur potentielle : échéance pour un Digit ou un Click payé à l'échéance sans capitalisation comme les SG ; première date de click pour un Click capitalisé ensuite, comme Natixis et BNPP), color (« #rrggbb » ou variable CSS existante).
 //     Deux produits de mêmes type, émetteur et indiceShort doivent être distingués par indiceShort (ex. « Europe US II »).
+//     Pour un Click, ajouter l'échéancier qui sert au scénario « sous-jacent figé » : echeance (date de paiement final),
+//     clicks:[{a:année, d:date de constatation, n:barrière Click en % du niveau initial, v:valeur clickée en % avant capitalisation}],
+//     bonusFinal:{n,v} si un coupon final est prévu sans click, clickPayeEcheance:true si la valeur clickée est payée à l'échéance sans capitalisation.
+//     (Click SG Europe US : les dates de constatation intermédiaires 2032 à 2035 sont approximées au 12/11, sans effet sur les calculs.)
 //  2. Son descriptif dans REF_DETAIL_FR et dans REF_DETAIL_NL (en bas de ce fichier), rédigé à partir de la term sheet.
 //  3. Une première ligne OBS à la date d'émission : { date:"AAAA-MM-JJ", valos:{ "ISIN":{valo:100, perfIndice:0} } }.
 //  4. Si l'émetteur est nouveau : sa notation dans RATINGS.
@@ -28,13 +32,17 @@ const REF = [
   {id:"XS3080432829", nom:"Digit BNPP Eurozone Titans", emetteur:"BNP Paribas", sousjacent:"TITANEST", indice:"Bloomberg Eurozone Titans 50", indiceShort:"Eurozone Titans", notionnel:600000, emission:"2025-09-04",
    couponPct:12, clickYears:9, barriereCoupon:86, barriereCapital:50, cible:"2034-09-18", color:"var(--bnp)"},
   {id:"FR0014015IH0", nom:"Click Natixis Eurozone Leaders", emetteur:"Natixis", sousjacent:"EZLEADDG", indice:"iEdge Eurozone Leaders 10", indiceShort:"Eurozone Leaders", notionnel:1500000, emission:"2026-02-05",
-   couponPct:12, clickYears:5, barriereCoupon:100, barriereCapital:50, cible:"2031-02-03", color:"var(--nat)"},
+   couponPct:12, clickYears:5, barriereCoupon:100, barriereCapital:50, cible:"2031-02-03", echeance:"2036-02-12", clicks:[{a:5,d:"2031-02-03",n:100,v:160},{a:6,d:"2032-02-02",n:95,v:172},{a:7,d:"2033-02-02",n:90,v:184},{a:8,d:"2034-02-02",n:85,v:196},{a:9,d:"2035-02-02",n:80,v:208}], bonusFinal:{n:75,v:220},
+   color:"var(--nat)"},
   {id:"XS3266363558", nom:"Click BNPP Eurozone Sovereignty", emetteur:"BNP Paribas", sousjacent:"MSOVERNT", indice:"Morningstar Eurozone Sovereignty Selection Fixed Basket", indiceShort:"Eurozone Sovereignty", notionnel:950000, emission:"2026-03-04",
-   couponPct:12, clickYears:5, barriereCoupon:100, barriereCapital:50, cible:"2031-03-25", color:"var(--bnp2)"},
+   couponPct:12, clickYears:5, barriereCoupon:100, barriereCapital:50, cible:"2031-03-25", echeance:"2038-04-01", clicks:[{a:5,d:"2031-03-25",n:100,v:160},{a:6,d:"2032-03-25",n:94.75,v:172},{a:7,d:"2033-03-25",n:89.5,v:184},{a:8,d:"2034-03-27",n:84.25,v:196},{a:9,d:"2035-03-27",n:79,v:208},{a:10,d:"2036-03-25",n:73.75,v:220},{a:11,d:"2037-03-25",n:68.5,v:232},{a:12,d:"2038-04-01",n:63.25,v:244}],
+   color:"var(--bnp2)"},
   {id:"FR001401BVU9", nom:"Click SG Europe US", emetteur:"Société Générale", sousjacent:"SOUSEUD5", indice:"Solactive US Europe 40/60 Daily Weighted Select 5% AR", indiceShort:"Europe US", notionnel:1000000, emission:"2026-11-04",
-   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2036-11-25", color:"var(--sg)"},
+   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2036-11-25", echeance:"2036-11-25", clickPayeEcheance:true, clicks:[{a:5,d:"2031-11-12",n:98,v:177},{a:6,d:"2032-11-12",n:98,v:184},{a:7,d:"2033-11-12",n:98,v:190},{a:8,d:"2034-11-12",n:98,v:196},{a:9,d:"2035-11-12",n:98,v:200},{a:10,d:"2036-11-12",n:98,v:205}],
+   color:"var(--sg)"},
   {id:"FR001401DNL1", nom:"Click SG Europe US II", emetteur:"Société Générale", sousjacent:"SOUSEUD5", indice:"Solactive US Europe 40/60 Daily Weighted Select 5% AR", indiceShort:"Europe US II", notionnel:500000, emission:"2026-12-28",
-   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2037-01-15", color:"var(--sg2)", nonCote:true, sansPerfIndice:true},
+   couponPct:15.4, clickYears:5, barriereCoupon:98, barriereCapital:70, cible:"2037-01-15", echeance:"2037-01-15", clickPayeEcheance:true, clicks:[{a:5,d:"2032-01-08",n:98,v:177},{a:6,d:"2033-01-10",n:98,v:184},{a:7,d:"2034-01-09",n:98,v:190},{a:8,d:"2035-01-08",n:98,v:196},{a:9,d:"2036-01-08",n:98,v:200},{a:10,d:"2037-01-08",n:98,v:205}],
+   color:"var(--sg2)", nonCote:true, sansPerfIndice:true},
 ];
 const OBS = [
   { date:"2025-09-01", valos:{ "DE000UQ0MWF3":{valo:97.11, perfIndice:-1.94} } },
