@@ -94,6 +94,25 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 .barr-wrap .ref-line{position:absolute;top:0;bottom:22px;width:0;border-left:1.5px dashed var(--ink2);opacity:.55;z-index:3;pointer-events:none}
 .barr-wrap .ref-foot{position:relative;height:22px}
 .barr-wrap .ref-foot span{position:absolute;top:4px;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--ink2);white-space:nowrap}
+/* Distance aux barrières : une ligne par produit (nom | bandeau | marges), zones rouge / orange / vert en pastel */
+.bz-row{display:grid;grid-template-columns:140px minmax(0,1fr) 104px;column-gap:14px;align-items:center;padding:16px 0 13px}
+.bz-name{font-size:11.5px;font-weight:700;line-height:1.25}
+.bz-name span{display:block;font-weight:500;color:var(--ink2)}
+.bz-margins{font-size:11px;font-weight:800;line-height:1.4;text-align:right;white-space:nowrap}
+.bz-track{position:relative;height:20px;border-radius:5px;border:1px solid var(--line)}
+.bz-b{position:absolute;top:-3px;width:2px;height:26px}
+.bz-b .tag{position:absolute;top:27px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;white-space:nowrap}
+.bz-ref{position:absolute;top:-17px;bottom:-15px;width:0;border-left:1.5px dashed var(--ink2);opacity:.45;pointer-events:none}
+.bz-cur{position:absolute;top:-4px;width:2px;height:28px;background:var(--ink)}
+.bz-cur .dot{position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.bz-cur .curlab{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:var(--ink);white-space:nowrap;background:var(--card);padding:0 3px;border-radius:3px;z-index:2}
+.bz-foot{display:grid;grid-template-columns:140px minmax(0,1fr) 104px;column-gap:14px;height:16px}
+.bz-foot div{position:relative}
+.bz-foot span{position:absolute;top:0;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.bz-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--muted);margin-top:10px}
+.bz-legend span{display:inline-flex;align-items:center;gap:6px}
+.bz-legend i{display:inline-block;width:14px;height:10px;border-radius:2px;border:1px solid var(--line)}
+:root{--z-rouge:#f7d6d2;--z-orange:#fbe6c4;--z-vert:#d6eddc}
 .bar-legend{display:flex;gap:18px;font-size:11px;color:var(--muted);margin-top:14px}
 .bar-legend span{display:inline-flex;align-items:center;gap:5px}
 .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -265,10 +284,11 @@ footer{margin-top:40px;font-size:11px;color:var(--muted);border-top:1px solid va
     <h2>Afstand tot de barrières</h2>
     <div class="hint">Daling die de index kan opvangen voor elke barrière wordt doorbroken</div>
     <div id="barrAll" class="barr-wrap"></div>
-    <div class="bar-legend">
-      <span><span class="sw" style="background:var(--ink)"></span>Indexniveau</span>
-      <span><span class="sw" style="background:var(--barrier)"></span>Kapitaalb.</span>
-      <span><span class="sw" style="background:var(--coupon)"></span>Couponb.</span>
+    <div class="bz-legend">
+      <span><i style="background:var(--ink);width:10px;border-radius:50%;border:none"></i>Indexniveau</span>
+      <span><i style="background:var(--z-rouge)"></i>Onder de kapitaalbarrière: kapitaalverlies</span>
+      <span><i style="background:var(--z-orange)"></i>Tussen beide barrières: kapitaal beschermd, geen coupon</span>
+      <span><i style="background:var(--z-vert)"></i>Boven de couponbarrière: coupon</span>
     </div>
   </div>
 </div>
@@ -620,31 +640,25 @@ document.getElementById('perfStats').innerHTML = perfPeriods.map(p=>{
 }).join('');
 const maxScale=160;
 document.getElementById('barrAll').innerHTML = P.map(p=>{
-  const col=cssv(p.color.replace('var(','').replace(')',''));
-  const curPos=Math.min(p.niveauActuel/maxScale*100,100);
-  const capPos=p.barriereCapital/maxScale*100;
-  const coupPos=p.barriereCoupon/maxScale*100;
-  const leftCap=Math.min(curPos,capPos), widthCap=Math.abs(curPos-capPos);
-  const leftCoup=Math.min(curPos,coupPos), widthCoup=Math.abs(curPos-coupPos);
-  return `<div class="bar-row compact">
-    <div class="top">
-      <span class="name">${shortLabel(p)}</span>
-      <span class="margins">
-        <span style="color:var(--barrier)">${fmtMarge(p.distCapital)}</span>
-        <span style="color:var(--coupon)">${fmtMarge(p.distCoupon)}</span>
-      </span>
+  const pos = v => Math.max(0,Math.min(v/maxScale*100,100));
+  const curPos=pos(p.niveauActuel), capPos=pos(p.barriereCapital), coupPos=pos(p.barriereCoupon), refPos=pos(100);
+  const lab=compactLabel(p);
+  // Trois zones nettes : rouge sous la barrière capital, orange entre les deux barrières, vert au-dessus de la barrière coupon
+  const zones=`linear-gradient(90deg,var(--z-rouge) 0 ${capPos}%,var(--z-orange) ${capPos}% ${coupPos}%,var(--z-vert) ${coupPos}% 100%)`;
+  return `<div class="bz-row">
+    <div class="bz-name">${lab[0]}<span>${lab[1]}</span></div>
+    <div class="bz-track" style="background:${zones}">
+      <div class="bz-ref" style="left:${refPos}%"></div>
+      <div class="bz-b" style="left:${capPos}%;background:var(--barrier)"><span class="tag" style="color:var(--barrier)">${p.barriereCapital}%</span></div>
+      <div class="bz-b" style="left:${coupPos}%;background:var(--coupon)"><span class="tag" style="color:var(--coupon)">${p.barriereCoupon}%</span></div>
+      <div class="bz-cur" style="left:${curPos}%"><span class="dot"></span><span class="curlab">${p.niveauActuel.toFixed(1)}%</span></div>
     </div>
-    <div class="bar-track">
-      <div class="bar-fill" style="width:${curPos}%;background:${col}"></div>
-      <div class="bar-barrier" style="left:${capPos}%"><span class="tag">${p.barriereCapital}%</span></div>
-      <div class="bar-barrier2" style="left:${coupPos}%"><span class="tag">${p.barriereCoupon}%</span></div>
-      <div class="bar-cursor" style="left:${curPos}%">
-        <span class="dot"></span>
-        <span class="curlab">${p.niveauActuel.toFixed(1)}%</span>
-      </div>
+    <div class="bz-margins">
+      <div style="color:var(--barrier)">${fmtMarge(p.distCapital)}</div>
+      <div style="color:var(--coupon)">${fmtMarge(p.distCoupon)}</div>
     </div>
   </div>`;
-}).join('')+`<div class="ref-line" style="left:${100/maxScale*100}%"></div><div class="ref-foot"><span style="left:${100/maxScale*100}%">100% · startniveau</span></div>`;
+}).join('')+`<div class="bz-foot"><div></div><div><span style="left:${100/maxScale*100}%">100% · startniveau</span></div><div></div></div>`;
 new Chart(document.getElementById('cPot'),{type:'bar',data:{labels:P.map(p=>compactLabel(p)),
   datasets:[
     {label:'Huidige waardering',data:P.map(p=>p.valo),backgroundColor:cssv('--muted'),borderRadius:5},
